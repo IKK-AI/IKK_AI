@@ -1,71 +1,3 @@
---[[
-╔══════════════════════════════════════════════════════════════════════╗
-║        SEBAS AI · LOCAL AI + OLLAMA + OPENROUTER  v7.0.0      ║
-║             "LUXE REDESIGN · POLISH"  ·  by IKKYU                     ║
-╠══════════════════════════════════════════════════════════════════════╣
-║  GUI REDESIGN (อ้างอิง LUXE HUB dashboard):                          ║
-║  ✅ Cover Flow Carousel tabs — 3D card flip + swipe (mobile-first)    ║
-║  ✅ ย่อ/ขยาย GUI — Vortex animation + spin pill                       ║
-║  ✅ ลาก GUI จับเส้นข้างล่าง (bottom drag bar) — ตอบสนองทันที           ║
-║  ✅ ปรับขนาด GUI จับมุมล่างซ้าย (bottom-left resize grip)              ║
-║  ✅ Popup เปิด/ปิดใหม่ — Scale-spring + rotate + streak particles     ║
-║  ✅ เลือกแท็บ (carousel) + เปลี่ยนธีม 8 แบบ พร้อม preview cards       ║
-║  ✅ ระบบเสียงกลาง SND — แก้ ID/Volume แยกตามประเภท + กันเสียงซ้อน     ║
-║  ✅ Animation กลาง ANIM — tween กันซ้อน/ค้าง (tag-based kill)         ║
-║  ✅ Event-driven — ตัด loop ที่ไม่จำเป็น เหลือ maintenance loop เดียว  ║
-║  ✅ Mobile-first — ปัด carousel, จอเล็กครบทุกฟังก์ชัน, ไม่หน่วง      ║
-║  ✅ Multi API Key 1-10 + fallback rotation + live models ⭐FREE       ║
-║  ✅ Login ครั้งแรกบังคับ — ชื่อดึงจาก Roblox ตั้งรหัสเอง (Google Sheets) ║
-║  ✅ Premium/Normal — แยกชัดฟีเจอร์ใช้ได้/ล็อค + อัปเดตสถานะสด 5 นาที  ║
-║  ✅ หน้า Profile เต็มรูปแบบ (การ์ดแรก) — สถิติ/tier/อัปเกรด/logout    ║
-║  ✅ ทุก popup/modal ลากได้ + clamp 4 ขอบจอ + รองรับจอหมุน/จอจิ๋ว      ║
-╠══════════════════════════════════════════════════════════════════════╣
-║  v7.0 POLISH — แก้ตามฟีดแบ็ก + CRITICAL FIX:                         ║
-║  · FIX Sidebar สูง 1px → แท็บทั้ง 11 โผล่ปกติ                         ║
-║  · FIX navIdx nil → switchTab crash (หน้า/HUD/auto-connect ตายหมด) ║
-║  · ลาก GUI แบบ damped-smooth ไหลตามนิ้วมีหน่วงนุ่ม ๆ                  ║
-║  · Resize สมูท + grab feedback (เงาเข้ม/ขอบสว่าง/จุดเกาะชัด)         ║
-║  · ชุดเสียงซอฟใหม่ เบาลื่นหู ไม่ดังกระแทก (ตัด snap.mp3 ทั้งหมด)      ║
-║  · แอนิเมชั่นนิ่งขึ้น: ตัด rotation แรง, Quint นุ่ม, ปุ่มกดมีหน่วง    ║
-║  · FIX v7: locals เกินลิมิต 200 ทำให้ compile ไม่ผ่าน (รันแล้วเงียบ) ║
-║  v7.0 FIX ROUND 2:                                                  ║
-║  · Resize grip ใหญ่ชัดที่มุมซ้ายล่าง + ตอบทันที 1:1 ไม่กระตุก      ║
-║  · เสียงเริ่มต้นทุกหมวด 100% — ไปปรับเองได้ในหน้า Sound Mixer        ║
-║  · FIX Tutorial: วงตรงจุด การ์ดไม่หลุดจอ แตะที่ไหนก็ได้ = ถัดไป   ║
-║  v7.0 AI RESEARCH KIT:                                              ║
-║  · ดูข้อมูลผู้เล่น: อายุบัญชี/เพื่อน/followers/ชุดที่สวม (API+cache)  ║
-║  · ตัวตน AI = chat_g0d — ถูกถามเรื่องบัญชีก็ไปดูข้อมูลจริง           ║
-║  · IP-Geo (ipwho.is) ประเทศ/เมือง/timezone + เวลาทุกประเทศจาก UTC ║
-║  · ข่าวสารสด ๆ (Google News RSS) เมื่อมีคนถามเรื่องข่าว            ║
-║  v7.0 UI OVERHAUL (COVER FLOW EDITION):                             ║
-║  · แท็บแบบ Cover Flow Carousel — ปัดซ้าย/ขวา · แตะการ์ด            ║
-║  · สถานะคีย์ real-time — ตรวจใหม่ทุก 60s + หลังทุกคำขอ AI           ║
-║  · โปรไฟล์ตัวเอง — กด avatar ขวาบน (ข้อมูล Roblox จริงจาก API)     ║
-║  · Layout audit ทุกหน้าทุกจอ — กันทับ/หลุดจอ แนวตั้ง-แนวนอน        ║
-║  v7.0 ADMIN & OWNER ROUND:                                          ║
-║  · เสียงเริ่มต้นทุกหมวด 200% (preset v7 — ปรับลดเองได้ใน Mixer)    ║
-║  · อวตาร Roblox จริง (ภาพ headshot) บน header/โปรไฟล์/login       ║
-║  · Login บังคับตั้งแต่ครั้งแรกเสมอ — ไม่มีเซิร์ฟเวอร์ก็ใช้ได้
-║    (บัญชีท้องถิ่น โหมดเจ้าของ) · มีเซิร์ฟเวอร์ = premium จากแอดมิน  ║
-║  · แอดมินดูสถานะผู้ใช้สด (ออนไลน์/เกมล่าสุด/เวอร์ชั่น) ผ่าน Sheets DB ║
-║  v7.0 POLISH ROUND 2 (ตามฟีดแบ็ก):                                 ║
-║  · เสียง 16 หมวด "ไม่ซ้ำกันเลย" — คู่จับ/วาง (drag+place) ตอนลาก  ║
-║  · ปัด carousel เริ่มต้นเนียน (re-anchor ไม่กระโดด) ตัวหนังสือชัดขึ้น ║
-║  · การ์ดธีมแสดงสีของธีมตัวเองเสมอ + ป้าย ✓ ใช้งาน + พรีวิวใหญ่ขึ้น ║
-║  · ย่อแล้ว pill ทึบตัว เห็นชัด ไม่โปร่งใส + มีเงา                    ║
-║  · ทุกหน้าต่าง/ป๊อปอัพ clamp เต็มขอบจอ 4 ด้าน (ไม่มีทางหลุดจอ)      ║
-║  v7.0 STABILITY ROUND (แก้ตามฟีดแบ็กเครื่องจริง):                   ║
-║  · FIX ปัด carousel ไม่ได้เลยในเครื่องจริง (gameProcessed บล็อค) ║
-║  · Screen Hammer — ดึง GUI กลับเข้าจอทุก 0.4 วิ + ฟื้น Camera  ║
-║  · Login เคร่งครัด: ไม่ login = ใช้ไม่ได้ · ชื่อ Roblox ห้ามซ้ำ     ║
-║  · ปุ่ม ❓ คู่มือเชื่อม Google Sheets บนการ์ด login                   ║
-║  · Boot-Safe: splash ทันที + กล่อง error แดง — ไม่มี "รันแล้วเงียบ" ║
-╚══════════════════════════════════════════════════════════════════════╝
-]]
-
--- ═══════════════════════════════════════════════════════════════
--- SAFE SERVICE GETTERS
--- ═══════════════════════════════════════════════════════════════
 local function safeGetService(name)
         local ok, svc = pcall(function() return game:GetService(name) end)
         if ok and svc then return svc end
@@ -89,11 +21,6 @@ if not Players or not RunService or not TweenService or not UIS then
         return
 end
 
--- ═══════════════════════════════════════════════════════════════
--- BOOT-SAFE — กัน "รันแล้วเงียบ" ไปทั้งชีวิต
---   1) splash "กำลังโหลด" ขึ้นทันทีที่รัน (p03 จะปิดให้เมื่อ GUI พร้อม)
---   2) BOOT_ERR(msg) = กล่องแดงบนจอ บอกสาเหตุที่สคริปต์หยุด
--- ═══════════════════════════════════════════════════════════════
 local function bootRoot()
         if CoreGui then return CoreGui end
         local ok, pg = pcall(function()
@@ -208,7 +135,7 @@ if type(Http) ~= "function" then
                         })
                 end
         end)
-        BOOT_ERR("Executor ไม่รองรับ HTTP — สคริปต์นี้ต้องใช้เน็ตเรียก Ollama (ลอง executor อื่น เช่น Delta / Fluxus / Solara)")
+        BOOT_ERR("Executor ไม่รองรับ HTTP — สคริปต์นี้ต้องใช้เน็ตเรียก Kilo AI (ลอง executor อื่น เช่น Delta / Fluxus / Solara)")
         warn("[Sebas AI] HTTP not available")
         return
 end
@@ -256,11 +183,11 @@ if not Camera then
         return
 end
 
-local DEFAULT_MODEL  = "gpt-oss:20b"
+local DEFAULT_MODEL  = "kilo-auto/free"   -- ⚡ Kilo auto-routing โหมดฟรี (เปลี่ยนได้ในหน้า API)
 local MODEL          = DEFAULT_MODEL
-local KEY_FILE       = "OllamaAI_Keys.json"
-local SET_FILE       = "OllamaAI_Settings.json"
-local MEM_FILE       = "OllamaAI_Memory.json"
+local KEY_FILE       = "KiloAI_Keys.json"
+local SET_FILE       = "KiloAI_Settings.json"
+local MEM_FILE       = "KiloAI_Memory.json"
 local CHAT_LIMIT     = 194
 local MAX_KEYS       = 10
 local VERSION_TAG    = "v7.0"
@@ -270,27 +197,35 @@ local VERSION_TAG    = "v7.0"
 -- SEBAS USER DATABASE (Google Sheets) — ระบบ login + premium/normal
 --   วิธีเปิดใช้งาน: วาง URL ของ Apps Script Web app ของคุณใน DB_URL
 --   ด้านล่างนี้ (วิธีสร้าง URL อ่านในไฟล์ SebasAI_Database.gs ที่แนบมา)
---   หรือสร้างไฟล์ OllamaAI_DBUrl.txt ใน executor ใส่ URL ก็ได้
+--   หรือสร้างไฟล์ KiloAI_DBUrl.txt ใน executor ใส่ URL ก็ได้
 --   เว้นว่าง = ปิดระบบ login/premium → ใช้ได้ทุกฟีเจอร์เหมือนเดิม
 -- ═══════════════════════════════════════════════════════════════
 DB_URL = ""                                    -- ← วาง URL ตรงนี้
-DBURL_FILE  = "OllamaAI_DBUrl.txt"             -- (ทางเลือก: ไฟล์แทนการแก้สคริปต์)
-AUTH_FILE   = "OllamaAI_Account.json"
+DBURL_FILE  = "KiloAI_DBUrl.txt"             -- (ทางเลือก: ไฟล์แทนการแก้สคริปต์)
+AUTH_FILE   = "KiloAI_Account.json"
 
--- ─── MIGRATION ครั้งเดียว: ไฟล์ยุค OpenRouter → ยุค Ollama ───────
+-- ─── MIGRATION ครั้งเดียว: ไฟล์ยุค Ollama/OpenRouter → ยุค Kilo ───────
 --   ข้อมูลเดิม (ธีม/เสียง/หน้าตา/ความจำ/บัญชี) ย้ายมาใช้ต่อ
---   ไฟล์ "คีย์" ไม่ย้าย — คีย์ OpenRouter ใช้กับ Ollama ไม่ได้ ต้องใส่ใหม่
+--   ไฟล์ "คีย์" ไม่ย้าย — คีย์ Ollama/OpenRouter ใช้กับ Kilo ไม่ได้ ต้องใส่ใหม่
 pcall(function()
         if not isfile or not readfile or not writefile then return end
         local mv = {
+                { "OllamaAI_Settings.json",     SET_FILE },
+                { "OllamaAI_Memory.json",       MEM_FILE },
+                { "OllamaAI_Account.json",      AUTH_FILE },
+                { "OllamaAI_DBUrl.txt",         DBURL_FILE },
+                { "OllamaAI_TutDone.txt",       "KiloAI_TutDone.txt" },
+                { "OllamaAI_Extended.json",     "KiloAI_Extended.json" },
+                { "OllamaAI_Session.json",      "KiloAI_Session.json" },
+                { "OllamaAI_World.json",        "KiloAI_World.json" },
                 { "OpenRouterAI_Settings.json", SET_FILE },
                 { "OpenRouterAI_Memory.json",   MEM_FILE },
                 { "OpenRouterAI_Account.json",  AUTH_FILE },
                 { "OpenRouterAI_DBUrl.txt",     DBURL_FILE },
-                { "OpenRouterAI_TutDone.txt",   "OllamaAI_TutDone.txt" },
-                { "OpenRouterAI_Extended.json", "OllamaAI_Extended.json" },
-                { "OpenRouterAI_Session.json",  "OllamaAI_Session.json" },
-                { "OpenRouterAI_World.json",    "OllamaAI_World.json" },
+                { "OpenRouterAI_TutDone.txt",   "KiloAI_TutDone.txt" },
+                { "OpenRouterAI_Extended.json", "KiloAI_Extended.json" },
+                { "OpenRouterAI_Session.json",  "KiloAI_Session.json" },
+                { "OpenRouterAI_World.json",    "KiloAI_World.json" },
         }
         for _, pr in ipairs(mv) do
                 if not isfile(pr[2]) and isfile(pr[1]) then
@@ -335,17 +270,19 @@ function AUTH.on(f)
         return AUTH.premium == true
 end
 
+-- ⚡ Kilo AI — fallback list (ใช้ชั่วคราวตอนยังดึงสดไม่ได้ / กด ↻ ดึงใหม่ได้เสมอ)
+--   โมเดลจริง 464+ ตัวดึงสดจาก {Base URL}/models เรียงถูกสุดก่อน
 local AVAILABLE_MODELS = {
-        {name = "Llama 3.2 3B (local)",  id = "llama3.2:3b"},
-        {name = "Qwen 2.5 7B (local)",   id = "qwen2.5:7b"},
-        {name = "GPT OSS 20B",           id = "gpt-oss:20b"},
-        {name = "GPT OSS 20B (DMR)",     id = "ai/gpt-oss:20b"},
-        {name = "SmolLM2 360M (DMR)",    id = "ai/smollm2"},
-        {name = "GPT OSS 120B (cloud)",  id = "gpt-oss:120b"},
-        {name = "Gemma 4 31B (cloud)",   id = "gemma4:31b"},
-        {name = "Gemma 4 12B (cloud)",   id = "gemma4:12b"},
-        {name = "Qwen 3.5 27B (cloud)",  id = "qwen3.5:27b"},
-        {name = "DeepSeek R1 8B",        id = "deepseek-r1:8b"},
+        {name = "Auto Free ⭐ (ฟรี ไม่ต้องคีย์)", id = "kilo-auto/free"},
+        {name = "Auto Small (ถูกมาก)",           id = "kilo-auto/small"},
+        {name = "Auto Efficient (คุ้มสุด)",       id = "kilo-auto/efficient"},
+        {name = "Auto Balanced",                  id = "kilo-auto/balanced"},
+        {name = "Auto Frontier (แรงสุด)",         id = "kilo-auto/frontier"},
+        {name = "GLM 5.3 Flash (Z.ai)",           id = "z-ai/glm-5.3-flash"},
+        {name = "DeepSeek V4.1 Flash",            id = "deepseek/deepseek-v4.1-flash-1017"},
+        {name = "GPT OSS 120B",                   id = "openai/gpt-oss-120b"},
+        {name = "Llama 4 Maverick",               id = "meta-llama/llama-4-maverick"},
+        {name = "Qwen 3.5 27B",                   id = "qwen/qwen3.5-27b"},
 }
 
 -- CORE_PERSONA — พรอมป์หลักจากเจ้าของ (ใช้ตรงตามที่ส่งมา)
@@ -413,16 +350,9 @@ local S = {
         whitelistOn = false, whitelist = {},
         totalTokensUsed = 0, remainingTokens = -1, tokenResetTime = 0,
         currentTheme = "midnight",
-        baseURL = "",   -- Base URL (ว่าง = Local AI http://localhost:11434/api — สลับได้ในหน้า API)
-        -- 🔑 Token ของเซิร์ฟเวอร์ local (เช่นเซิร์ฟเวอร์ส่วนตัวที่ URL หน้าเว็บเป็น
-        --   http://192.168.1.104:12434/#token=llmp_xxx) — มีค่า = ทุก request โหมด Local AI
-        --   แนบ Authorization: Bearer ให้เอง · ว่าง = ยิงตรง ๆ ไม่มี Bearer (Ollama/DMR/LM Studio ทั่วไป)
-        localToken = "",
-        -- ★ URL กำหนดเองได้ทุกค่าย (รอบ Custom URL): ชิปที่กดอยู่ล่าสุด + URL ที่เจ้าของ
-        --   พิมพ์เองของแต่ละช่อง (จำแยกกัน — สลับชิปไปมา URL ที่พิมพ์ไว้ไม่หาย)
-        --   activeProv = "" = ยังไม่เคยเลือก → บูทจะ derive จาก Base URL ให้เอง (BOOT PROVIDER DERIVE)
-        activeProv = "",
-        providerURLs = {},   -- [provider id] = URL ที่พิมพ์เอง (nil = ใช้ preset ของค่ายนั้น)
+        baseURL = "",   -- Base URL (ว่าง = Kilo AI https://ai-gateway.kilo.ai/api/v1 — แก้ได้ในหน้า API)
+        -- ⚡ KILO ROUND migration mark (2 = ย้ายค่าจากยุค Local/Ollama/OpenRouter เรียบร้อย)
+        kiloRound = 0,
         -- Multi-Key
         keys = { "", "", "", "", "", "", "", "", "", "" },
         activeKeys = 1,
@@ -443,146 +373,51 @@ local S = {
 }
 
 -- ═══════════════════════════════════════════════════════════════
--- PROVIDER PRESETS — 4 ตัว: 3 ค่ายหลัก + ✏️ Custom (URL ของคุณเอง)
---   ① 🖥️ Local AI (ค่าเริ่มต้น) — Ollama ในเครื่อง/วงแลน ไม่ต้องใช้คีย์
---   ② 🦙 Ollama Cloud          — คลาวด์ของ Ollama (ใช้คีย์จาก ollama.com)
---   ③ 🔀 OpenRouter            — รวมโมเดลคลาวด์ (ส่งราคามา → เรียงถูกสุดก่อน)
---   ④ ✏️ Custom                — พิมพ์ Base URL เซิร์ฟเวอร์ของคุณเอง (ค่ายไหนก็ได้)
---   (พิมพ์ URL เองตรง ๆ ลงช่อง Base URL ก็ได้ — ระบบสลับชิปให้เอง ไม่ใช่แค่ของ Ollama)
+-- PROVIDER — ⚡ Kilo AI เป็น gateway เดียว (ตามคำสั่งเจ้าของ ลบอย่างอื่นหมด)
+--   Local AI / Ollama Cloud / OpenRouter / Custom ถูกเอาออกทั้งหมด
 -- ═══════════════════════════════════════════════════════════════
 PROVIDERS = {
-        { id = "ollamalocal", icon = "🖥️", name = "Local AI",     url = "http://localhost:11434/api", keyurl = nil },
-        { id = "ollama",      icon = "🦙", name = "Ollama Cloud", url = "https://ollama.com/api",     keyurl = "ollama.com/settings/keys" },
-        { id = "openrouter",  icon = "🔀", name = "OpenRouter",   url = "https://openrouter.ai/api/v1", keyurl = "openrouter.ai/settings/keys" },
-        { id = "custom",      icon = "✏️", name = "Custom",       url = "",                           keyurl = nil },
+        { id = "kilo", icon = "⚡", name = "Kilo AI", url = "https://ai-gateway.kilo.ai/api/v1", keyurl = "app.kilo.ai" },
 }
 
 -- ═══════════════════════════════════════════════════════════════
--- ENDPOINTS — ทุก request ประกอบ URL จาก Base URL สด ๆ
---   • Local AI (ค่าเริ่มต้น):  http://localhost:11434/api → /chat /tags /version
---     ไม่ต้องใช้คีย์ + รองรับ IP วงแลน (192.168.x / 10.x / 172.16-31.x)
---   • Docker Model Runner (DMR — พอร์ต 12434): http://localhost:12434/engines/v1
---     → โหมด OpenAI-compatible (/chat/completions + /models) — ไม่ต้องใช้คีย์
---   • LM Studio / llama.cpp / vLLM (พอร์ต 1234 หรือ /v1): โหมด OpenAI-compatible เช่นกัน
---     (localProbe ลองทุก flavor ให้เอง — ใส่แค่ http://host:port ก็ต่อได้)
---   • Ollama Cloud:            https://ollama.com/api → ใช้คีย์ ollama.com/settings/keys
---   • OpenRouter:              https://openrouter.ai/api/v1 (ลงท้าย /v1 → โหมด
---     OpenAI-compatible) → ใช้ /chat/completions + /models อัตโนมัติ
---   • ✏️ Custom (คลาวด์/VPS ของคุณ — ค่ายไหนก็ได้): พิมพ์แค่ http://host:port ก็ได้
---     ระบบเติม path ให้เอง (11434 → /api · อื่น ๆ → /v1) + cloudProbe ไล่ลอง
---     /v1 /openai/v1 /api ให้เองตอนกด Connect แล้วจำ path ที่ใช้ได้ (เหมือน localProbe)
---   • พิมพ์ URL เซิร์ฟเวอร์เองได้ผ่านช่อง Base URL (เช่น LM Studio)
+-- ENDPOINTS — Kilo AI Gateway (OpenAI-compatible ทั้งระบบ)
+--   • Base URL เริ่มต้น: https://ai-gateway.kilo.ai/api/v1
+--     → แชท {base}/chat/completions · ดึงโมเดล {base}/models
+--   • แก้ Base URL เองได้ในหน้า API (คลาวด์อื่นที่เป็น OpenAI-compatible)
+--   • ไม่ใส่คีย์ = โหมดฟรี (โมเดล kilo-auto/free ไม่มีค่าใช้จ่าย)
+--     ใส่คีย์ Kilo (JWT จาก app.kilo.ai) = ใช้โมเดลแพงได้ + หมุนเวียน 1→2→3
 -- ═══════════════════════════════════════════════════════════════
 EP = {
-        DEFAULT = "http://localhost:11434/api",   -- 🖥️ เน้น Local AI เป็นค่าเริ่มต้น
+        DEFAULT = "https://ai-gateway.kilo.ai/api/v1",   -- ⚡ Kilo AI Gateway
         base = function()
                 local b = type(S.baseURL) == "string" and S.baseURL or ""
                 -- ★ ตัด URL fragment (#...) ทิ้งก่อนทุกอย่าง — fragment เป็นของหน้าเว็บ
-                --   ไม่มีทางส่งไปกับ HTTP request ได้ (เช่น http://192.168.1.104:12434/#token=llmp_xxx
-                --   ที่คัดลอกมาจากหน้าเว็บ/แอป → ไม่ตัดแล้ว URL พังทั้งเส้น = ต่อไม่ได้)
-                --   ⚠ #token=... ไม่ใช่ขยะ — คือ token ยืนยันตัวของเซิร์ฟเวอร์ local บางตัว
-                --     จึงถูกแยกเก็บไว้ที่ S.localToken ก่อน (จุด input: บูท/FocusLost) แล้วค่อยล้าง URL
+                --   ไม่มีทางส่งไปกับ HTTP request ได้ (คัดลอกมาจากหน้าเว็บแล้ว URL พังทั้งเส้น)
                 b = b:gsub("#.*$", "")
                 b = b:gsub("%s+", ""):gsub("/+$", "")
                 if #b < 8 then return EP.DEFAULT end
-                -- ลืมพิมพ์ http:// → เติมให้เอง (Http ของ executor ต้องการ URL แบบเต็ม)
-                if b:sub(1, 7):lower() ~= "http://" and b:sub(1, 8):lower() ~= "https://" then
-                        b = "http://" .. b
+                -- ลืมพิมพ์ https:// → เติมให้เอง (คลาวด์ใช้ https · พิมพ์ http:// เอง = คงไว้)
+                if b:sub(1, 8):lower() ~= "https://" and b:sub(1, 7):lower() ~= "http://" then
+                        b = "https://" .. b
                 end
-                -- เครื่องที่พิมพ์สั้น ไม่มี path (เช่น http://localhost:11434 / http://192.168.1.50:11434)
-                --   → เติม flavor ให้เองตามพอร์ต: 12434=Docker Model Runner ·
-                --     1234=LM Studio · อื่น ๆ (11434/วงแลน) = Ollama
-                --     (ทายผิดก็ไม่พัง — localProbe ลองทุก flavor แล้วจำ base ที่ต่อได้ให้)
-                local lb = b:lower()
-                local shortHost = lb:match("^https?://[^/]+$") ~= nil
-                local homeHost = lb:find("localhost", 1, true) or lb:find("127.0.0.1", 1, true)
-                                or lb:find("0.0.0.0", 1, true) or lb:find("ollama.com", 1, true)
-                                or lb:match("^https?://192%.168%.") or lb:match("^https?://10%.")
-                                or lb:match("^https?://172%.(1[6-9]|2%d|30|31)%.")
-                if shortHost then
-                        local port = lb:match(":(%d+)$")
-                        if homeHost then
-                                if port == "12434" then
-                                        b = b .. "/engines/v1"   -- 🐳 Docker Model Runner
-                                elseif port == "1234" then
-                                        b = b .. "/v1"           -- 💻 LM Studio
-                                else
-                                        b = b .. "/api"          -- 🦙 Ollama
-                                end
-                        else
-                                -- ★ โฮสต์สาธารณะ (คลาวด์/VPS ของคุณ — ไม่ใช่เครื่องในบ้าน)
-                                --   เดิม: ไม่เติม path เลย → endpoint พังทั้งเส้น (URL กำหนดเอง
-                                --   จึงใช้ได้จริงแค่เซิร์ฟเวอร์ตระกูล Ollama ในเครื่อง)
-                                --   ตอนนี้: เติมให้ตามพอร์ต — 11434 = Ollama ระยะไกล (VPS) ·
-                                --   อื่น ๆ = /v1 (คลาวด์ส่วนใหญ่เป็น OpenAI-compatible)
-                                --   (ทายผิดก็ไม่พัง — cloudProbe ไล่ลอง /v1 /openai/v1 /api
-                                --    ให้เองตอนกด Connect แล้วจำ base ที่ต่อได้)
-                                if port == "11434" then
-                                        b = b .. "/api"          -- 🦙 Ollama บนเครื่องอื่น
-                                else
-                                        b = b .. "/v1"           -- ☁️ OpenAI-compatible (ค่ามาก)
-                                end
-                        end
+                -- พิมพ์แค่โฮสต์ (ไม่มี path) → เติม /v1 ให้เอง (คลาวด์ OpenAI-compatible
+                --   ส่วนใหญ่อยู่ที่ /v1 · ของ Kilo พิมพ์เต็ม https://ai-gateway.kilo.ai/api/v1)
+                if b:match("^https?://[^/]+$") then
+                        b = b .. "/v1"
                 end
                 return b
         end,
-        oai = function()          -- โหมด OpenAI-compatible: Base URL ลงท้าย /v1 หรือ /openai
-                local b = EP.base():lower()
-                return b:sub(-3) == "/v1" or b:sub(-7) == "/openai"
+        oai = function()          -- ⚡ Kilo = OpenAI-compatible เสมอ (/chat/completions + /models)
+                return true
         end,
-        chat = function()  return EP.oai() and (EP.base() .. "/chat/completions") or (EP.base() .. "/chat")   end,
-        tags = function()  return EP.oai() and (EP.base() .. "/models")          or (EP.base() .. "/tags")    end,
-        ver  = function()  return EP.base() .. "/version"                                            end,
-        isLocal = function()      -- 🖥️ Local AI (Ollama ในเครื่อง/วงแลนบ้าน) → ไม่ต้องใช้คีย์
-                local b = EP.base():lower()
-                -- ⚠ ต้องคืน boolean เสมอ (find คืนตัวเลข — เคยถูกเอาไปใส่ .Visible ตรง ๆ แล้วพัง)
-                if b:find("localhost", 1, true) or b:find("127.0.0.1", 1, true) or b:find("0.0.0.0", 1, true) then
-                        return true
-                end
-                -- IP วงแลนส่วนตัว (192.168.x.x / 10.x.x.x / 172.16-31.x.x) —
-                --   Ollama บนคอมอื่นในบ้านเดียวกันก็ไม่ต้องใช้คีย์
-                if b:match("^https?://192%.168%.") or b:match("^https?://10%.")
-                                or b:match("^https?://172%.(1[6-9]|2%d|30|31)%.") then
-                        return true
-                end
-                return false
-        end,
-        -- 🔑 Token ของเซิร์ฟเวอร์ local — แหล่งที่มา: URL หน้าเว็บของเซิร์ฟเวอร์ส่วนตัวบางตัว
-        --   ที่ขึ้นท่านแบบ http://192.168.1.104:12434/#token=llmp_xxx (token คือ "รหัสผ่าน"
-        --   ของเซิร์ฟเวอร์นั้น ๆ ต้องส่งเป็น Authorization: Bearer ทุก request)
-        --   ★ คืน token เฉพาะโหมด Local AI ที่ตั้ง token ไว้ (≥8 ตัว) — ไม่งั้น nil
-        --     (ค่ายคลาวด์ Ollama Cloud/OpenRouter ใช้ระบบคีย์ 10 ช่องของตัวเองตามเดิม)
-        tok = function()
-                local t = type(S.localToken) == "string" and S.localToken or ""
-                if EP.isLocal() and #t >= 8 then return t end
-                return nil
-        end,
-        provider = function()     -- ★ ค่ายที่เลือกไว้ (ตามชิปที่กดล่าสุด — รองรับ URL กำหนดเอง)
-                --   1) ดู S.activeProv ก่อน: กดชิปค่ายไหน = ค่ายนั้น (แม้ URL จะพิมพ์เอง)
-                --   2) fallback: จับจาก URL (settings เก่าก่อนมี activeProv / ค่าหาย)
-                --   คืน nil = ไม่รู้จัก → UI แสดง "Custom API" แบบเดิม
-                local ap = type(S.activeProv) == "string" and S.activeProv or ""
-                if ap ~= "" then
-                        for _, p in ipairs(PROVIDERS) do
-                                if p.id == ap then return p end
-                        end
-                end
-                local b = EP.base():lower()
-                for _, p in ipairs(PROVIDERS) do
-                        if p.id ~= "custom" and b == p.url:lower() then return p end
-                end
-                -- 127.0.0.1 = Local AI แบบเดียวกับ localhost (หลัง fallback IPv4 อัตโนมัติ)
-                if b == "http://127.0.0.1:11434/api" or b == "http://0.0.0.0:11434/api" then
-                        return PROVIDERS[1]
-                end
-                -- Docker Model Runner (พอร์ต 12434) ก็คือ Local AI — ชิป Local ยัง active
-                if b == "http://localhost:12434/engines/v1" or b == "http://127.0.0.1:12434/engines/v1"
-                                or b == "http://0.0.0.0:12434/engines/v1" then
-                        return PROVIDERS[1]
-                end
-                return nil
+        chat = function()  return EP.base() .. "/chat/completions"   end,
+        tags = function()  return EP.base() .. "/models"             end,
+        provider = function()     -- gateway เดียว: Kilo AI
+                return PROVIDERS[1]
         end,
 }
+
 
 -- ═══════════════════════════════════════════════════════════════
 -- FILE I/O (settings / keys / memory)
@@ -603,9 +438,7 @@ local function saveSettings()
                         guiX = S.guiX, guiY = S.guiY, guiW = S.guiW, guiH = S.guiH,
                         carAnim = S.carAnim, szBackOld = S.szBackOld,
                         baseURL = S.baseURL,
-                        localToken = S.localToken,
-                        activeProv = S.activeProv,
-                        providerURLs = S.providerURLs,
+                        kiloRound = S.kiloRound,
                 }))
         end)
 end
@@ -636,9 +469,6 @@ local function loadSettings()
                                 if n then S.maxReply = math.clamp(math.floor(n), 0, 4000) end
                         elseif k == "currentModel" and type(v) == "string" then S.currentModel = v; MODEL = v
                         elseif k == "baseURL" and type(v) == "string" then S.baseURL = v
-                        elseif k == "localToken" and type(v) == "string" then S.localToken = v
-                        elseif k == "activeProv" and type(v) == "string" then S.activeProv = v
-                        elseif k == "providerURLs" and type(v) == "table" then S.providerURLs = v
                         elseif k == "currentTheme" and type(v) == "string" then S.currentTheme = v
                         elseif k == "carAnim" then S.carAnim = v ~= false
                         elseif k == "szBackOld" then S.szBackOld = true
@@ -651,70 +481,28 @@ local function loadSettings()
 end
 loadSettings()
 
--- ═══ 🔑 BOOT TOKEN MIGRATION ═══
---   URL ที่บันทึกไว้ติด #token=... มากับ URL (เช่น http://192.168.1.104:12434/#token=llmp_xxx
---   ที่เจ้าของคัดลอกมาจากหน้าเว็บเข้า local AI ของตัวเอง) → token นั้นคือ "รหัสผ่าน"
---   ของเซิร์ฟเวอร์ ต้องเก็บไว้ยิง API (Bearer) ไม่ใช่ขยะที่จะลบทิ้ง (เดิมโดนลบ = 401 ตลอด)
---   → แยกเก็บลง S.localToken + ล้าง URL ให้สะอาด + บันทึกคืนถาวร
+-- ═══ 🧹 BOOT URL CLEANUP — ล้าง #fragment ที่ค้างอยู่ใน URL เก่า ═══
+--   (URL ที่คัดลอกมาจากหน้าเว็บอาจติด #... มา — fragment ใช้ยิง API ไม่ได้)
 if type(S.baseURL) == "string" and S.baseURL:find("#", 1, true) then
-        local tok = S.baseURL:match("#[%w_]-token=([%w_%-%.]+)")
-        if tok and #tok >= 8 then S.localToken = tok end
         S.baseURL = S.baseURL:gsub("#.*$", "")
         pcall(saveSettings)
 end
 
--- ═══ 🔄 BOOT PROVIDER DERIVE ═══
---   settings เก่า/ใหม่ติดตั้งยังไม่มี S.activeProv → เดาค่ายจาก Base URL ให้เอง:
---     • URL = preset ของค่ายไหน (ollama.com / openrouter.ai / localhost ปกติ) → ค่ายนั้น
---     • 127.0.0.1/0.0.0.0 หรือ DMR :12434 → Local AI
---     • IP วงแลน (เซิร์ฟเวอร์ในบ้าน) → Local AI
---     • อื่น ๆ → ✏️ Custom
---   ★ URL ที่ไม่ใช่ preset แต่เดาเป็น Local AI/Custom → จำเป็น URL ส่วนตัวของช่องนั้น
---     (providerURLs) กดชิปสลับไปมาแล้วกลับมา URL ไม่หาย — หัวใจของ
---     "ตั้งค่า Base URL เองได้ ไม่ใช่แค่ของ Ollama")
-do
-        local okProv = false
-        local ap0 = type(S.activeProv) == "string" and S.activeProv or ""
-        for _, pp in ipairs(PROVIDERS) do
-                if pp.id == ap0 then okProv = true end
+-- ═══ ⚡ BOOT KILO ROUND MIGRATION ═══
+--   ย้ายจากยุค Local AI/Ollama/OpenRouter → ยุค Kilo (ครั้งเดียว):
+--     • Base URL เก่า (localhost/ollama.com/openrouter.ai/อื่น ๆ) → รีเซ็ตเป็น Kilo
+--     • โมเดลเก่าของค่ายอื่น → รีเซ็ตเป็น kilo-auto/free
+--   หลังจากนี้แก้ Base URL/โมเดลเองเท่าไหร่ = จำค่าใหม่ตามปกติ (mark = 2)
+if S.kiloRound ~= 2 then
+        if EP.base() ~= EP.DEFAULT then S.baseURL = "" end
+        if type(S.currentModel) ~= "string"
+                        or (S.currentModel:sub(1, 10) ~= "kilo-auto/" and S.currentModel ~= "kilo/auto") then
+                S.currentModel = DEFAULT_MODEL; MODEL = DEFAULT_MODEL
         end
-        if not okProv then
-                local bb = EP.base():lower()
-                local derived = nil
-                for _, pp in ipairs(PROVIDERS) do
-                        if pp.id ~= "custom" and bb == pp.url:lower() then derived = pp.id end
-                end
-                if not derived then
-                        if bb == "http://127.0.0.1:11434/api" or bb == "http://0.0.0.0:11434/api"
-                                        or bb == "http://localhost:12434/engines/v1"
-                                        or bb == "http://127.0.0.1:12434/engines/v1"
-                                        or bb == "http://0.0.0.0:12434/engines/v1"
-                                        or EP.isLocal() then
-                                derived = "ollamalocal"
-                        else
-                                derived = "custom"
-                        end
-                end
-                S.activeProv = derived
-                -- จำ URL ปัจจุบันเป็นของช่องที่เดาได้ (ไม่ใช่ preset → คือ URL ที่ผู้ใช้เคยตั้งเอง)
-                if type(S.baseURL) == "string" and #S.baseURL > 3 then
-                        local isPreset = false
-                        for _, pp in ipairs(PROVIDERS) do
-                                if pp.id ~= "custom" and S.baseURL:lower() == pp.url:lower() then isPreset = true end
-                        end
-                        if not isPreset then S.providerURLs[derived] = S.baseURL end
-                end
-                pcall(saveSettings)
-        end
-end
-
--- Guard โมเดล: id ที่มี "/" (เช่น meta-llama/... ของ OpenRouter)
---   ใช้ได้เฉพาะค่ายแบบ OpenAI-compatible — ถ้า Base URL เป็น Ollama native
---   ให้รีเซ็ตเป็นค่าเริ่มต้น (id ของ Ollama ไม่มี "/")
---   ⚠ ยกเว้น Local AI (localhost/วงแลน) — เจ้าของพิมพ์ชื่อโมเดลเองได้ บางเซิร์ฟเวอร์
---   (LM Studio/llama.cpp) ใช้ id ที่มี "/" → เก็บไว้ตามที่พิมพ์
-if type(S.currentModel) ~= "string" or #S.currentModel < 2
-                or (S.currentModel:find("/", 1, true) and not EP.oai() and not EP.isLocal()) then
+        S.kiloRound = 2
+        pcall(saveSettings)
+end-- Guard โมเดล: ชื่อสั้นผิดปกติ → รีเซ็ตเป็นค่าเริ่มต้น (kilo-auto/free)
+if type(S.currentModel) ~= "string" or #S.currentModel < 2 then
         S.currentModel = DEFAULT_MODEL; MODEL = DEFAULT_MODEL
 end
 
@@ -1361,9 +1149,9 @@ local EXTCTX = {
         gameCtxOn = true,            -- AI เห็น inventory ตัวเอง + ตำแหน่งผู้เล่น (lazy — เฉพาะตอนถูกถาม/พูดถึง)
         roomBuf = {},              -- background chat buffer {t, uid, m}
         appearCache = {},          -- [uid] = {t, txt}
-        FILE_EXTENDED = "OllamaAI_Extended.json",
-        FILE_SESSION  = "OllamaAI_Session.json",
-        FILE_WORLD    = "OllamaAI_World.json",
+        FILE_EXTENDED = "KiloAI_Extended.json",
+        FILE_SESSION  = "KiloAI_Session.json",
+        FILE_WORLD    = "KiloAI_World.json",
         extended = {},
         sessionMeta = { startTime = os.time(), gameId = tostring(game.PlaceId), chatCount = 0, activePlayers = {} },
         worldMeta = { relationshipMap = {}, knownNames = {}, sessionCount = 0 },
@@ -2172,172 +1960,43 @@ do
 end
 
 -- ═══════════════════════════════════════════════════════════════
--- API HELPERS — Ollama: ตรวจคีย์ผ่าน GET {base}/tags (ไม่มีค่าใช้จ่าย)
---   ★ คืน (ok, info, code) — code แยกสาเหตุจริง:
---     "OK" = ผ่าน · "429" = ลิมิตชั่วคราว (คีย์ถูกต้อง! ลิมิตมีผลเฉพาะคีย์ที่ยืนยันแล้ว)
---     "401"/"403" = คีย์เสีย · "402" = เครดิตหมด · "NET" = เน็ตหลุด/เซิร์ฟเวอร์ไม่ตอบ
---     "404"/"5xx"/อื่น ๆ = ปัญหาฝั่งเซิร์ฟเวอร์ — ไม่ใช่คีย์เสีย
---   (เดิมโทษคีย์ทุกกรณี → key ปกติแต่ขึ้น "ทุกคีย์ใช้ไม่ได้" ตลอด)
+-- API HELPERS — ⚡ Kilo: ตรวจคีย์ผ่าน POST แชทจิ๋ว (kilo-auto/free + 1 token)
+--   ★ ทำไมไม่ใช้ GET /models: Kilo ไม่ตรวจ Bearer ที่ /models (คีย์เสียก็ 200)
+--     → ตรวจจริงต้องยิงแชท: 200 = ผ่าน · 401/403 = คีย์เสีย · 402 = เครดิตหมด
+--     · 429 = ลิมิตชั่วคราว (คีย์ถูกต้อง! ลิมิตมีผลเฉพาะคีย์ที่ยืนยันแล้ว)
+--     · NET = เน็ตหลุด/เซิร์ฟเวอร์ไม่ตอบ · 5xx = เซิร์ฟเวอร์สะดุด (ไม่ใช่คีย์เสีย)
+--   ★ key = "" → โหมดฟรี (ไม่ใส่คีย์): โมเดลฟรีของ Kilo ตอบ 200 ได้เลย
+--     (ใช้คีย์เสีย = 401, ไม่ใส่คีย์เลย = ใช้โหมดฟรีได้ — ต่างจากค่ายอื่น)
+--   คืน (ok, info, code) — แยกสาเหตุจริงเสมอ (เดิมโทษคีย์ทุกกรณี)
 -- ═══════════════════════════════════════════════════════════════
 local function fastTest(key)
         if not Http or not HttpService then return false, "", "NOHTTP" end
-        if type(key) ~= "string" or #key < 10 then
-                -- Ollama ในเครื่อง (localhost) ไม่ต้องใช้คีย์ → ตรวจด้วย /tags ตรง ๆ
-                --   ★ เซิร์ฟเวอร์ local ที่มี token (URL แบบ #token=...) → แนบ Bearer ให้เอง
-                if EP.isLocal() then
-                        local tok0 = EP.tok()
-                        local ok0, res0 = pcall(function()
-                                return Http({ Url = EP.tags(), Method = "GET",
-                                        Headers = tok0 and { ["Authorization"] = "Bearer " .. tok0 } or {} })
-                        end)
-                        local r0 = normRes(res0)
-                        local st0 = (ok0 and r0) and r0.status or 0
-                        if st0 == 200 then return true, "local", "OK" end
-                        if st0 == 401 or st0 == 403 then return false, "local", "LTOK" end
-                        return false, "local", "NET"
-                end
-                return false, "", "NOKEY"
-        end
+        local k = type(key) == "string" and key or ""
+        local hdrs = { ["Content-Type"] = "application/json" }
+        if #k >= 10 then hdrs["Authorization"] = "Bearer " .. k end
         local ok, res = pcall(function()
                 return Http({
-                        Url = EP.tags(), Method = "GET",
-                        Headers = { ["Authorization"] = "Bearer " .. key },
+                        Url = EP.chat(), Method = "POST",
+                        Headers = hdrs,
+                        Body = HttpService:JSONEncode({
+                                model = "kilo-auto/free",
+                                messages = { { role = "user", content = "hi" } },
+                                stream = false, max_tokens = 1,
+                        }),
                 })
         end)
         if not ok or not res then return false, "", "NET" end
         local r = normRes(res)
         if not r then return false, "", "NET" end
         if r.status == 200 then
-                local info = ""
-                pcall(function()
-                        local d = HttpService:JSONDecode(r.body)
-                        if d and type(d.models) == "table" then
-                                info = #d.models .. " models"
-                        elseif d and type(d.data) == "table" then
-                                info = #d.data .. " models"
-                        end
-                end)
-                return true, info, "OK"
+                return true, (#k >= 10 and "key ok" or "free mode"), "OK"
         end
         return false, "", tostring(r.status)
 end
 
--- ═══════════════════════════════════════════════════════════════
--- LOCAL PROBE — ตรวจเซิร์ฟเวอร์ AI ในเครื่อง (โหมด Local AI · ไม่มีคีย์)
---   ลองทุก flavor ให้เอง: ตาม Base URL ปัจจุบันก่อน → ไม่ตอบค่อยไล่ลอง
---     ① /engines/v1  = 🐳 Docker Model Runner (พอร์ต 12434 · OpenAI-compatible)
---     ② /v1          = 💻 LM Studio / llama.cpp / vLLM (OpenAI-compatible)
---     ③ /api         = 🦙 Ollama (native: /api/tags /api/chat)
---   ★ ถ้าโฮสต์เป็น localhost แล้วต่อไม่ได้ → ลอง 127.0.0.1 แทน (ทุก flavor)
---     (บางระบบแก้ localhost เป็น IPv6 ::1 แต่เซิร์ฟเวอร์ฟังแค่ IPv4 127.0.0.1)
---   ★ ต่อได้ที่ flavor ไหน = คืน base ของ flavor นั้น → caller จำลง S.baseURL
---     ให้แชท/โมเดลใช้ endpoint ที่ถูกต้องอัตโนมัติ (EP.oai จะจับ /v1 เอง)
---   คืน: ok, usedBase [, "AUTH"]  (usedBase = base ที่ต่อได้จริง — ต่างจากเดิม = โดน fallback
---     · "AUTH" = ต่อไม่ได้เพราะเซิร์ฟเวอร์ตอบ 401/403 = ขอ token ไม่ใช่เซิร์ฟเวอร์ดับ)
--- ═══════════════════════════════════════════════════════════════
-local function localProbe()
-        if not Http or not HttpService then return false, nil end
-        -- 🔑 เซิร์ฟเวอร์ local ที่บังคับใช้ token (URL หน้าเว็บแบบ .../#token=llmp_xxx)
-        --   → แนบ Bearer ทุก probe เหมือน request จริง ไม่งั้นโดน 401 ทั้งเส้นทาง
-        local tok = EP.tok()
-        local sawAuth = false   -- เจอ 401/403 = เซิร์ฟเวอร์ขอ token (ไม่ใช่ "เซิร์ฟเวอร์ไม่ตอบ")
-        local function tryUrl(u)
-                local okR, resR = pcall(function()
-                        return Http({ Url = u, Method = "GET",
-                                Headers = tok and { ["Authorization"] = "Bearer " .. tok } or {} })
-                end)
-                local rR = normRes(resR)
-                local stR = (okR and rR) and rR.status or 0
-                if stR == 401 or stR == 403 then sawAuth = true end
-                return stR == 200
-        end
-        -- ตรวจ 1 flavor: จบ /v1 หรือ /openai → /models · ไม่งั้น (Ollama) → /tags แล้ว /version
-        local function probeBase(bb)
-                local lb = bb:lower()
-                if lb:sub(-3) == "/v1" or lb:sub(-7) == "/openai" then
-                        return tryUrl(bb .. "/models")
-                end
-                if tryUrl(bb .. "/tags") then return true end
-                return tryUrl(bb .. "/version")
-        end
-        local b = EP.base()
-        if probeBase(b) then return true, b end
-        -- flavor ปัจจุบันไม่ตอบ → ไล่ลอง flavor อื่นบนโฮสต์เดียวกัน
-        local host = b:match("^https?://[^/]+")
-        if host then
-                local alts = { host .. "/engines/v1", host .. "/v1", host .. "/api" }
-                for _, c in ipairs(alts) do
-                        if c ~= b and probeBase(c) then return true, c end
-                end
-                -- localhost ไม่ตอบ → ลอง IPv4 127.0.0.1 กัน localhost ชี้ไป ::1 (ทุก flavor)
-                if host:lower():find("localhost", 1, true) then
-                        local h2 = host:gsub("[Ll]ocalhost", "127.0.0.1")
-                        local b2 = b:gsub("^https?://[^/]+", function() return h2 end)
-                        if probeBase(b2) then return true, b2 end
-                        for _, c in ipairs(alts) do
-                                local c2 = c:gsub("^https?://[^/]+", function() return h2 end)
-                                if c2 ~= b2 and probeBase(c2) then return true, c2 end
-                        end
-                end
-        end
-        -- ต่อไม่ได้ + เคยเจอ 401/403 = เซิร์ฟเวอร์ขอ token → บอก caller ให้เด้งข้อความ
-        --   วิธีแก้ (วาง URL เต็มที่มี #token=... / กรอกช่อง Token) แทน "เปิดเซิร์ฟเวอร์ก่อน"
-        return false, nil, sawAuth and "AUTH" or nil
-end
+-- (localProbe/cloudProbe ถูกลบในรอบ KILO — gateway เดียว ไม่ต้อง probe หา path)
 
--- ═══════════════════════════════════════════════════════════════
--- CLOUD PROBE — หา path ที่ใช้ได้จริงของเซิร์ฟเวอร์คลาวด์ "กำหนดเอง" (โหมด ✏️ Custom)
---   ★ คู่หูฝั่งคลาวด์ของ localProbe — แก้ "ตั้ง Base URL เองได้แค่ของ Ollama":
---     เดิมโฮสต์สาธารณะ (คลาวด์/VPS ของคุณ) พิมพ์สั้น/ผิด path = ต่อไม่ได้เฉย ๆ
---     เพราะ localProbe ทำงานเฉพาะ localhost/วงแลน
---   ลองตามลำดับ: Base URL ปัจจุบัน → host เปล่า → /v1 → /openai/v1 → /api → /engines/v1
---     (path ไหนตอบ 200 = จำ base นั้น → แชท/ดึงโมเดลใช้ endpoint ถูกอัตโนมัติ)
---   ★ ใช้คีย์แรกที่กรอกเป็น Bearer (คลาวด์ส่วนใหญ่ต้องยืนยันตัวถึงขอ /models ได้)
---   ★ 429 ระหว่าง probe = เซิร์ฟเวอร์มีชีวิต แค่ติดลิมิต → หยุดไล่ทันที ไม่ "เ heal"
---     ไป path อื่น (กันพลาดจากลิมิตชั่วคราว — path เดิมถูกอยู่แล้ว)
---   คืน: base ที่ใช้ได้ (string) · nil = หาไม่เจอ (ปล่อยให้ไหลตามระบบคีย์เดิม)
---   ⚠ เรียกเฉพาะโหมด ✏️ Custom (activeProv == "custom") — ค่าย preset
---     (Ollama Cloud/OpenRouter) รู้ path อยู่แล้ว ไม่ต้องเดา
--- ═══════════════════════════════════════════════════════════════
-function cloudProbe(key)
-        if not Http or not HttpService then return nil end
-        local function tryUrl(u)
-                local okR, resR = pcall(function()
-                        return Http({ Url = u, Method = "GET",
-                                Headers = key and { ["Authorization"] = "Bearer " .. key } or {} })
-                end)
-                local rR = normRes(resR)
-                local stR = (okR and rR) and rR.status or 0
-                if stR == 429 then return "LIM" end   -- มีชีวิตแต่ติดลิมิต → หยุดไล่ path
-                return stR == 200
-        end
-        local function probeBase(bb)
-                local lb = bb:lower()
-                if lb:sub(-3) == "/v1" or lb:sub(-7) == "/openai" then
-                        return tryUrl(bb .. "/models")
-                end
-                if tryUrl(bb .. "/models") then return true end      -- บางค่ายให้ /models ที่ root
-                if tryUrl(bb .. "/tags") then return true end        -- Ollama native
-                return false
-        end
-        local b = EP.base()
-        local r0 = probeBase(b)
-        if r0 == "LIM" then return b end   -- ติดลิมิต = path นี้ถูกแล้ว ใช้ต่อ
-        if r0 == true then return b end
-        -- path ปัจจุบันไม่ตอบ → ไล่ลอง path อื่น ๆ บนโฮสต์เดียวกัน
-        local host = b:match("^https?://[^/]+")
-        if host then
-                local alts = { host, host .. "/v1", host .. "/openai/v1", host .. "/api", host .. "/engines/v1" }
-                for _, c in ipairs(alts) do
-                        if c ~= b then
-                                local rc = probeBase(c)
-                                if rc == "LIM" then return c end
-                                if rc == true then return c end
-                        end
-                end
-        end
-        return nil
-end
+
 
 function PX.unstick()
         if S.thinking and (tick() - S.thinkStart) > 10 then
@@ -2359,8 +2018,6 @@ local API_ERR_TXT = {
         NOKEY   = "ไม่ได้รับคำตอบ — ยังไม่ได้ใส่ API key",
         NOHTTP  = "ไม่ได้รับคำตอบ — executor ไม่รองรับ HTTP",
         ALLKEYS = "ไม่ได้รับคำตอบจาก API — ทุกคีย์ล้มเหลว",
-        LOCALNET = "ไม่ได้รับคำตอบ — เซิร์ฟเวอร์ AI ในเครื่องไม่ตอบ\nเปิดเซิร์ฟเวอร์ไว้ไหม (Ollama/Docker Model Runner/LM Studio)? โมเดลใหญ่โหลดครั้งแรกช้า (ลองใหม่อีกครั้ง)",
-        LTOK    = "ไม่ได้รับคำตอบ — เซิร์ฟเวอร์ขอ token (401)\nวาง URL เต็มที่มี #token=... ลงช่อง Base URL (ระบบแยกให้เอง) หรือกรอกช่อง 🔑 Token ในหน้า API",
 }
 function apiErrToast(err)
         local code = tostring(err or "?")
@@ -2493,7 +2150,7 @@ function PX.buildPersona()
 end
 
 -- ═══════════════════════════════════════════════════════════════
--- ⊢ callAI — Local AI/Ollama/OpenRouter · multi-key sequential + context pipeline
+-- ⊢ callAI — ⚡ Kilo AI · multi-key sequential + context pipeline
 -- ═══════════════════════════════════════════════════════════════
 local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
         PX.unstick()
@@ -2514,13 +2171,10 @@ local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
                         pool[#pool + 1] = { idx = i, key = k }
                 end
         end
-        -- 🖥️ Local AI = ปิดระบบคีย์ทั้งหมด: ยิงตรง ๆ ไม่มี Bearer เสมอ
-        --   (แม้ช่องคีย์จะมีข้อความค้างจากค่ายคลาวด์ก็ตาม — ไม่ใช้ ไม่ทดสอบ)
-        if EP.isLocal() then
+        -- ⚡ ไม่มีคีย์เลย = โหมดฟรีของ Kilo (kilo-auto/free ไม่มีค่าใช้จ่าย)
+        --   ยิงแบบไม่ใส่ Authorization — โมเดลฟรีตอบได้เลย (ใส่คีย์เสียกลับโดน 401)
+        if #pool == 0 then
                 pool = { { idx = 1, key = "" } }
-        elseif #pool == 0 then
-                apiErrToast("NOKEY")
-                return nil, "NOKEY"
         end
 
         local uidK = uid and tostring(uid) or nil
@@ -2616,49 +2270,21 @@ local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
         end
         msgs[#msgs + 1] = { role = "user", content = finalMsg }
 
-        -- Ollama: stream=false + options.num_predict (แทน max_tokens ของ OpenAI-format)
-        --   ถ้า Base URL เป็นแบบ /v1 (OpenAI-compatible) → ใช้ max_tokens แทน
-        --   ★ โมเดลคิดก่อนตอบ (gpt-oss/deepseek-r1/qwen3): ช่วง "คิด" กินโควตาโทเคนด้วย!
-        --     เดิมให้ 60/250 → คิดไม่ทันก็หมดงบ → content ว่าง = "ไม่ได้รับคำตอบ"
-        --     → เพิ่มเป็น 300/800 (เป็นแค่เพดาน — โมเดลปกติจบเองก่อนถึงเพดานเสมอ)
+        -- ⚡ Kilo (OpenAI-compatible): stream=false + max_tokens
+        --   ★ โมเดลคิดก่อนตอบ (reasoning): ช่วง "คิด" กินโควตาโทเคนด้วย!
+        --     ให้ 300/800 (แค่เพดาน — โมเดลปกติจบเองก่อนถึงเพดานเสมอ) กัน
+        --     content ว่างกลางทางจนกลายเป็น "ไม่ได้รับคำตอบ"
         local reqBody = {
                 model = S.currentModel, messages = msgs,
                 stream = false,
+                max_tokens = isObs and 300 or 800,
+                temperature = 0.85,
         }
-        if EP.oai() then
-                reqBody.max_tokens = isObs and 300 or 800
-                reqBody.temperature = 0.85
-        else
-                reqBody.options = { temperature = 0.85, num_predict = isObs and 300 or 800 }
-        end
         local bodyJson = HttpService:JSONEncode(reqBody)
 
         S.thinking = true
         S.thinkStart = tick()
 
-        -- 🖥️ Local AI — หา base ที่ต่อได้จริงก่อนยิงแชท (localhost ตาย → 127.0.0.1 ให้เอง)
-        --   กันเคส: ตอนบูต Ollama ยังไม่เปิด → auto-connect พัง → base ค้างเป็น localhost(::1)
-        --   ทุกข้อความหลังจากนั้นพังหมดทั้งที่เปิด Ollama ทีหลังแล้ว
-        --   ต่อได้ = จำ 2 นาที · ต่อไม่ได้ = เว้น 60 วิ (กันค้าง — localhost ที่ตายจะถูกปฏิเสธทันที
-        --   แต่ IP วงแลนที่ดับจะรอ timeout ของ executor)
-        if EP.isLocal() then
-                local nowL = tick()
-                local okCached = S._lbOK and (nowL - (S._lbOKT or 0) < 120)
-                local failFresh = (not S._lbOK) and (nowL - (S._lbFT or 0) < 60)
-                if not okCached and not failFresh then
-                        local okP, usedBase = localProbe()
-                        if okP then
-                                S._lbOK, S._lbOKT, S._lbFT = true, nowL, nil
-                                if type(usedBase) == "string" and usedBase ~= EP.base() then
-                                        S.baseURL = usedBase
-                                        pcall(saveSettings)
-                                        if UIX and UIX.refreshProviderUI then pcall(UIX.refreshProviderUI) end
-                                end
-                        else
-                                S._lbOK, S._lbFT = false, nowL
-                        end
-                end
-        end
 
         local reply, data, usedIdx, lastErr = nil, nil, 0, "NET"
 
@@ -2675,11 +2301,8 @@ local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
                                         local hdrs = { ["Content-Type"] = "application/json" }
                                         if #kKey >= 10 then
                                                 hdrs["Authorization"] = "Bearer " .. kKey
-                                        else
-                                                -- 🔑 Local AI + เซิร์ฟเวอร์ที่มี token → แนบ Bearer ให้เอง
-                                                local tokC = EP.tok()
-                                                if tokC then hdrs["Authorization"] = "Bearer " .. tokC end
                                         end
+                                        -- คีย์ว่าง = โหมดฟรี (ไม่ใส่ Authorization เลย)
                                         return Http({
                                                 Url = EP.chat(), Method = "POST",
                                                 Headers = hdrs,
@@ -2693,7 +2316,7 @@ local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
                                         if st == 200 then
                                                 local d2
                                                 local decodeOk = pcall(function() d2 = HttpService:JSONDecode(r.body) end)
-                                                -- Ollama: คำตอบอยู่ที่ message.content
+                                                -- คำตอบอยู่ที่ message.content (บางค่าย) หรือ choices[1] (Kilo/OpenAI)
                                                 --   (แบบ /v1 OpenAI-compat: choices[1].message.content)
                                                 --   ★ โมเดลคิดก่อนตอบ: ถ้าคิดยาวจนโควตาโทเคนหมดกลางทาง
                                                 --     content จะว่างเปล่า แต่ข้อความอยู่ใน message.thinking
@@ -2711,7 +2334,7 @@ local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
                                                                 if type(cm) == "table" then
                                                                         r2 = cm.content
                                                                         if type(r2) ~= "string" or #r2 == 0 then
-                                                                                r2 = cm.reasoning   -- OpenRouter reasoning models
+                                                                                r2 = cm.reasoning   -- reasoning models (คิดก่อนตอบ)
                                                                         end
                                                                 end
                                                         end
@@ -2739,12 +2362,6 @@ local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
                                                 S.keyErr[kIdx] = tostring(st)
                                                 S.keyOk[kIdx] = false
                                                 lastErr = "KEY"
-                                                -- 🖥️ Local + 401 = token ของเซิร์ฟเวอร์ผิด/ขาด
-                                                --   → ข้อความเฉพาะ (ไม่ใช่ "คีย์ไม่ถูกต้อง") และไม่ต้องลองซ้ำ
-                                                if EP.isLocal() then
-                                                        lastErr = "LTOK"
-                                                        break
-                                                end
                                         elseif st == 402 then
                                                 S.keyErr[kIdx] = "402$"
                                                 S.keyOk[kIdx] = false
@@ -2777,21 +2394,14 @@ local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
                 end
                 if lastErr == "MODEL" then apiErrToast("MODEL") return nil, "MODEL" end
                 if lastErr == "KEY" then apiErrToast("KEY") return nil, "KEY" end
-                if lastErr == "LTOK" then apiErrToast("LTOK") return nil, "LTOK" end
-                -- 🖥️ Local: ไม่ตอบ = เซิร์ฟเวอร์ในเครื่องไม่ตอบ — ข้อความเฉพาะ (ไม่ใช่เรื่องเน็ตคลาวด์)
-                --   บอกด้วยว่าโมเดลใหญ่โหลดครั้งแรกช้ามาก (เจอ timeout ของ executor ได้)
-                if lastErr == "NET" and EP.isLocal() then
-                        apiErrToast("LOCALNET")
-                        return nil, "NET"
-                end
                 apiErrToast(lastErr)
                 return nil, "ALLKEYS"
         end
 
-        if usedIdx > 0 and not EP.isLocal() then
+        if usedIdx > 0 and type(S.keys[usedIdx]) == "string" and #S.keys[usedIdx] >= 10 then
                 print("[Sebas AI] ✅ using API Key #" .. usedIdx)
         elseif usedIdx > 0 then
-                print("[Sebas AI] ✅ Local AI ตอบกลับ (ไม่ใช้คีย์)")
+                print("[Sebas AI] ✅ Kilo AI ตอบกลับ (โหมดฟรี ไม่ใช้คีย์)")
         end
 
         S.nextReq = tick() + math.max(S.cooldown or 1, 1)
@@ -2802,7 +2412,7 @@ local function callAI(userMsg, uid, name, isObs, skipSave, isToxic)
         S.lastOKT = tick()
 
         if data then
-                -- usage: Ollama = prompt_eval_count + eval_count / แบบ /v1 = usage.total_tokens
+                -- usage: usage.total_tokens (Kilo/OpenAI) / prompt_eval+eval (บางค่าย)
                 local tot = 0
                 if type(data.usage) == "table" then
                         tot = tonumber(data.usage.total_tokens) or 0
@@ -5108,10 +4718,10 @@ updateHUD = function()
         for i = 1, actN do
                 if S.keyOk[i] then okN = okN + 1 end
         end
-        -- 🖥️ Local AI: ปิดระบบคีย์ → pill บอกโหมด local แทนจำนวนคีย์
+        -- ⚡ Kilo: pill บอกจำนวนคีย์ที่ใช้ได้ (0 คีย์ = โหมดฟรี)
         local txt
-        if EP.isLocal() then
-                txt = "🖥️ Local  ⚡ " .. fmtTok(S.totalTokensUsed)
+        if okN == 0 and S.connected then
+                txt = "⚡ Free  " .. fmtTok(S.totalTokensUsed)
         else
                 txt = "🔑 " .. okN .. "/" .. actN .. "  ⚡ " .. fmtTok(S.totalTokensUsed)
                 if S.lastKeyIdx and S.lastKeyIdx > 0 then
@@ -5120,7 +4730,7 @@ updateHUD = function()
         end
         pcall(function() tokenLbl.Text = txt end)
         pcall(function() pillToken.Text = fmtTok(S.totalTokensUsed) end)
-        local col = S.connected and ((EP.isLocal() or okN > 0) and C.OK or C.WN) or C.NO
+        local col = S.connected and C.OK or C.NO
         pcall(function() spDot.BackgroundColor3 = col end)
         pcall(function() pillDot.BackgroundColor3 = col end)
 end
@@ -5131,7 +4741,7 @@ updateHUD()
 -- ═══════════════════════════════════════════════════════════════
 local PAGE_META = {
         profile  = { "Profile",    "Your account & premium status" },
-        api       = { "API Keys",   "Local AI · Ollama · OpenRouter" },
+        api       = { "API Keys",   "⚡ Kilo AI gateway" },
         chat      = { "Chat",       "Talk to Sebas directly — no range limit" },
         controls  = { "Controls",   "Chat & observe behaviour" },
         settings  = { "Settings",   "Range, timing and interface" },
@@ -5243,13 +4853,13 @@ end -- part wrap
 do -- p05 API PAGE
 
 -- ═══════════════════════════════════════════════════════════════
--- PAGE: API KEYS (LOCAL AI / OLLAMA / OPENROUTER)
+-- PAGE: API KEYS (⚡ KILO AI GATEWAY)
 -- ═══════════════════════════════════════════════════════════════
 local pgAPI = makePage("api")
 
 do
-        local apiCard1 = mkCard(pgAPI, 486, 1)
-        mkLabel(apiCard1, "🖥️ API PROVIDER — LOCAL AI · OLLAMA · OPENROUTER · CUSTOM", 4)
+        local apiCard1 = mkCard(pgAPI, 456, 1)
+        mkLabel(apiCard1, "⚡ API PROVIDER — KILO AI GATEWAY", 4)
 
         -- ─── Slider เลือกจำนวนคีย์ 1-10 (สไตล์ใหม่ ลากลื่น) ───
         local skRow = Instance.new("Frame", apiCard1)
@@ -5335,61 +4945,21 @@ do
                 end
         end)
 
-        -- ─── PROVIDER — เหลือ 3 ตัวตามคำขอเจ้าของ เน้น Local AI ก่อน (ชิปเลื่อนแนวนอน) ───
-        local provLbl = Lk(apiCard1, "🖥️  PROVIDER — Local AI แนะนำ (ไม่ต้องใช้คีย์) / Ollama Cloud / OpenRouter / ✏️ Custom (URL ของคุณเอง)", UDim2.new(1, -16, 0, 14), UDim2.fromOffset(8, 60), 8, BF, "T2", Enum.TextXAlignment.Left, 15)
-
-        local provScroll = Instance.new("ScrollingFrame", apiCard1)
-        provScroll.Size = UDim2.new(1, -16, 0, 26)
-        provScroll.Position = UDim2.fromOffset(8, 74)
-        provScroll.BackgroundColor3 = C.CD; provScroll.BorderSizePixel = 0
-        provScroll.ScrollBarThickness = 2
-        provScroll.ScrollBarImageColor3 = C.BD
-        provScroll.ScrollingDirection = Enum.ScrollingDirection.X
-        provScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-        provScroll.ZIndex = 15
-        themed(provScroll, "BackgroundColor3", "CD")
-        Instance.new("UICorner", provScroll).CornerRadius = UDim.new(0, 6)
-        local provList = Instance.new("UIListLayout", provScroll)
-        provList.FillDirection = Enum.FillDirection.Horizontal
-        provList.Padding = UDim.new(0, 4)
-        provList.SortOrder = Enum.SortOrder.LayoutOrder
-        local provPad = Instance.new("UIPadding", provScroll)
-        provPad.PaddingLeft = UDim.new(0, 4); provPad.PaddingTop = UDim.new(0, 2)
-
-        local provChips = {}
-        local totalW = 4
-        for pi, p in ipairs(PROVIDERS) do
-                local txt = p.icon .. " " .. p.name
-                local w = math.clamp(24 + #txt * 5.2, 44, 132)
-                local chip = Instance.new("TextButton", provScroll)
-                chip.Name = "ProvChip_" .. p.id
-                chip.Size = UDim2.fromOffset(math.floor(w), 22)
-                chip.BackgroundColor3 = C.CD; chip.BorderSizePixel = 0
-                chip.Text = txt; chip.Font = BF; chip.TextSize = 9
-                chip.TextColor3 = C.T1
-                chip.AutoButtonColor = false
-                chip.LayoutOrder = pi
-                chip.ZIndex = 16
-                Instance.new("UICorner", chip).CornerRadius = UDim.new(0, 6)
-                themed(chip, "BackgroundColor3", "CD")
-                -- 🖥️ เน้น Local AI: ชิปตัวแรกมีขอบสี AC ให้เด่นกว่าตัวอื่น
-                if p.id == "ollamalocal" then Sk(chip, "AC", 1, 0.4) end
-                provChips[p.id] = chip
-                totalW = totalW + w + 4
-        end
-        provScroll.CanvasSize = UDim2.fromOffset(math.floor(totalW) + 4, 0)
+        -- ─── ⚡ KILO INFO — gateway เดียวตามคำสั่งเจ้าของ (ลบ Local/Ollama/OpenRouter หมด) ───
+        local kiloInfoLbl = Lk(apiCard1, "⚡ Kilo AI · ไม่ใส่คีย์ = โหมดฟรี (kilo-auto/free) · ใส่คีย์ = ใช้โมเดลแพงได้", UDim2.new(1, -16, 0, 14), UDim2.fromOffset(8, 60), 8, RF, "T2", Enum.TextXAlignment.Left, 15)
+        kiloInfoLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
         -- ─── Base URL — ระบบเลือกโมเดล/แชทดึงจาก URL นี้ทั้งหมด ───
         local baseRow = Instance.new("Frame", apiCard1)
         baseRow.Size = UDim2.new(1, -16, 0, 24)
-        baseRow.Position = UDim2.fromOffset(8, 106)
+        baseRow.Position = UDim2.fromOffset(8, 76)
         baseRow.BackgroundTransparency = 1; baseRow.ZIndex = 15
 
         local baseBox = Instance.new("TextBox", baseRow)
         baseBox.Size = UDim2.new(1, 0, 1, 0)
         baseBox.BackgroundColor3 = C.CD; baseBox.BorderSizePixel = 0
         baseBox.Text = (type(S.baseURL) == "string" and #S.baseURL > 3) and S.baseURL or EP.DEFAULT
-        baseBox.PlaceholderText = "🖥️ Base URL — เช่น http://localhost:11434 (Ollama) · http://localhost:12434 (Docker Model Runner)"
+        baseBox.PlaceholderText = "⚡ Base URL — https://ai-gateway.kilo.ai/api/v1 (แก้ได้ถ้าจะใช้เซิร์ฟเวอร์อื่น)"
         baseBox.TextColor3 = C.T1; baseBox.PlaceholderColor3 = C.T2
         baseBox.Font = Enum.Font.Code; baseBox.TextSize = 9
         baseBox.TextTruncate = Enum.TextTruncate.AtEnd
@@ -5402,14 +4972,14 @@ do
         --   ★ ตัด #fragment (เช่น #token=) ให้เอง — คัดลอกมาจากหน้าเว็บ/แอปแล้วต่อไม่ได้เพราะอันนี้
 
         -- ─── ลำดับคีย์ (ไม่มีโหมดให้เลือก — ใช้ตามลำดับตายตัว) ───
-        --   🖥️ โหมด Local AI: ไม่ต้องใช้คีย์ → สลับข้อความเป็นคำแนะนำ (เน้นให้ใช้ได้เลย)
-        local orderLbl = Lk(apiCard1, "ลำดับคีย์: ใช้ #1 จนติดลิมิต → ข้ามไป #2 → #3 ... (สลับให้เอง)",
-                UDim2.new(1, -16, 0, 14), UDim2.fromOffset(8, 134), 8, RF, "T2", Enum.TextXAlignment.Left, 15)
+        --   (รอบ KILO: ลำดับคีย์ตายตัว · ไม่ใส่เลย = โหมดฟรีของ Kilo)
+        local orderLbl = Lk(apiCard1, "ลำดับคีย์: ใช้ #1 จนติดลิมิต → ข้ามไป #2 → #3 ... (ไม่ใส่เลย = โหมดฟรี)",
+                UDim2.new(1, -16, 0, 14), UDim2.fromOffset(8, 104), 8, RF, "T2", Enum.TextXAlignment.Left, 15)
 
         -- ─── ช่องคีย์ 10 ช่อง + จุดสถานะ ───
         local keyRows = {}
         for i = 1, MAX_KEYS do
-                local y = 152 + (i - 1) * 26
+                local y = 122 + (i - 1) * 26
                 local row = Instance.new("Frame", apiCard1)
                 row.Name = "KeyRow_" .. i
                 row.Size = UDim2.new(1, -16, 0, 24)
@@ -5453,85 +5023,14 @@ do
                 keyRows[i] = { row = row, dot = dot, box = box, st = st }
         end
 
-        -- ─── 🖥️ LOCAL PANEL — ใช้แทนระบบคีย์ทั้งหมดเมื่อเป็น Local AI ───
-        --   (ตามคำสั่งเจ้าของ: โหมด local = ปิดระบบคีย์ไปเลย ไม่มีช่องคีย์ให้เห็น)
-        local localPanel = Instance.new("Frame", apiCard1)
-        localPanel.Name = "LocalPanel"
-        localPanel.Size = UDim2.new(1, -16, 0, 108)
-        localPanel.Position = UDim2.fromOffset(8, 96)
-        localPanel.BackgroundColor3 = C.CD; localPanel.BorderSizePixel = 0
-        localPanel.ZIndex = 15; localPanel.Visible = false
-        themed(localPanel, "BackgroundColor3", "CD")
-        Instance.new("UICorner", localPanel).CornerRadius = UDim.new(0, 8)
-        Sk(localPanel, "AC", 1, 0.35)
-
-        Lk(localPanel, "🖥️  Local AI — เซิร์ฟเวอร์ในเครื่อง ไม่ต้องใช้คีย์ (Ollama · Docker Model Runner · LM Studio)", UDim2.new(1, -16, 0, 14), UDim2.fromOffset(10, 8), 9, BF, "T1", Enum.TextXAlignment.Left, 16)
-        local localStatLbl = Lk(localPanel, "ยังไม่เชื่อมต่อ — กด 🔗 Connect ได้เลย ไม่ต้องใส่คีย์", UDim2.new(1, -16, 0, 22), UDim2.fromOffset(10, 24), 8, RF, "T2", Enum.TextXAlignment.Left, 16)
-        localStatLbl.TextWrapped = true
-
-        -- ─── 🔑 Token ของเซิร์ฟเวอร์ local (แสดงเฉพาะโหมด Local AI) ───
-        --   เซิร์ฟเวอร์ส่วนตัวบางตัว (URL หน้าเว็บแบบ http://192.168.1.104:12434/#token=llmp_xxx)
-        --   ต้องยืนยันตัวด้วย token → กรอกที่นี่ หรือวาง URL เต็มในช่อง Base URL (แยกให้เอง)
-        --   เว้นว่าง = ยิงตรง ๆ ไม่มี Bearer เหมือน Ollama/DMR/LM Studio ทั่วไป
-        local tokRow = Instance.new("Frame", localPanel)
-        tokRow.Name = "TokRow"
-        tokRow.Size = UDim2.new(1, -20, 0, 22)
-        tokRow.Position = UDim2.fromOffset(10, 48)
-        tokRow.BackgroundTransparency = 1; tokRow.ZIndex = 16
-
-        Lk(tokRow, "🔑 Token", UDim2.fromOffset(48, 14), UDim2.fromOffset(0, 4), 8, BF, "T2", Enum.TextXAlignment.Left, 17)
-
-        local tokBox = Instance.new("TextBox", tokRow)
-        tokBox.Name = "TokBox"
-        tokBox.Size = UDim2.new(1, -52, 1, 0)
-        tokBox.Position = UDim2.fromOffset(52, 0)
-        tokBox.BackgroundColor3 = C.CD; tokBox.BorderSizePixel = 0
-        tokBox.Text = type(S.localToken) == "string" and S.localToken or ""
-        tokBox.PlaceholderText = "ว่าง = ไม่ใช้ token · วาง URL ที่มี #token=... ก็แยกให้เอง"
-        tokBox.TextColor3 = C.T1; tokBox.PlaceholderColor3 = C.T2
-        tokBox.Font = Enum.Font.Code; tokBox.TextSize = 9
-        tokBox.TextTruncate = Enum.TextTruncate.AtEnd
-        tokBox.ZIndex = 17; tokBox.ClearTextOnFocus = false
-        themed(tokBox, "BackgroundColor3", "CD")
-        themed(tokBox, "TextColor3", "T1")
-        Instance.new("UICorner", tokBox).CornerRadius = UDim.new(0, 6)
-
-        -- ให้จุดอื่น (เช่น FocusLost ของช่อง Base URL ที่เพิ่งแยก token ออกมา) อัปเดตช่องนี้ได้
-        UIX.setTokBox = function(t)
-                pcall(function() tokBox.Text = type(t) == "string" and t or "" end)
-        end
-
-        tokBox.FocusLost:Connect(function()
-                if type(tokBox.Text) ~= "string" then return end
-                S.localToken = tokBox.Text:gsub("%s+", "")
-                tokBox.Text = S.localToken
-                saveSettings()
-                if #S.localToken >= 8 then
-                        notify("🔑 Token", "บันทึก token ของเซิร์ฟเวอร์ local แล้ว\nจะแนบไปกับทุก request ในโหมด Local AI อัตโนมัติ", "ok")
-                else
-                        notify("🔑 Token", "ล้าง token แล้ว — ยิงแบบไม่มี Bearer เหมือน Ollama/DMR ทั่วไป", "ok")
-                end
-        end)
-
-        local localHintLbl = Lk(localPanel, "💡 URL ที่มี #token=... วางทั้งเส้นในช่อง Base URL ได้เลย (ระบบแยกเก็บให้เอง) · Ollama → เปิดแอปทิ้งไว้ · Docker Model Runner → เปิด TCP :12434 ใน Docker Desktop · LM Studio → เปิด Local Server · เล่นคนละเครื่อง → พิมพ์ IP วงแลน เช่น http://192.168.1.104:12434", UDim2.new(1, -16, 0, 32), UDim2.fromOffset(10, 72), 8, RF, "T2", Enum.TextXAlignment.Left, 16)
-        localHintLbl.TextWrapped = true
-
-        -- อัปเดตแถบสถานะของแผง local (เรียกจาก doConnect ตอนต่อสำเร็จ/ล้ม)
-        UIX.setLocalStat = function(txt, col)
-                pcall(function()
-                        if type(txt) == "string" and #txt > 0 then localStatLbl.Text = txt end
-                        localStatLbl.TextColor3 = col or C.T2
-                end)
-        end
-
         -- ─── สถานะ + ปุ่ม Connect ───
-        local statusLbl = Lk(apiCard1, "● Disconnected", UDim2.new(1, -118, 0, 20), UDim2.fromOffset(10, 418), 10, BF, "T2", Enum.TextXAlignment.Left, 15)
-        local connBtn = mkBtn(apiCard1, "🔗  Connect All", UDim2.fromOffset(106, 28), UDim2.new(1, -114, 0, 414), "accent", 10, 16)
+        local statusLbl = Lk(apiCard1, "● Disconnected", UDim2.new(1, -118, 0, 20), UDim2.fromOffset(10, 388), 10, BF, "T2", Enum.TextXAlignment.Left, 15)
+        local connBtn = mkBtn(apiCard1, "🔗  Connect", UDim2.fromOffset(106, 28), UDim2.new(1, -114, 0, 384), "accent", 10, 16)
 
-        local creditLbl = Lk(apiCard1, "🌐  API: — (กด Connect All เพื่อตรวจ)", UDim2.new(1, -16, 0, 14), UDim2.fromOffset(10, 448), 8, RF, "T2", Enum.TextXAlignment.Left, 15)
+        local creditLbl = Lk(apiCard1, "⚡  Kilo AI: — (กด Connect เพื่อตรวจ)", UDim2.new(1, -16, 0, 14), UDim2.fromOffset(10, 418), 8, RF, "T2", Enum.TextXAlignment.Left, 15)
         creditLbl.TextTruncate = Enum.TextTruncate.AtEnd
 
-        local footLbl = Lk(apiCard1, "SEBAS " .. VERSION_TAG .. " · LOCAL · OLLAMA · OPENROUTER · by IKKYU", UDim2.new(1, -16, 0, 12), UDim2.fromOffset(10, 464), 8, RF, "T2", Enum.TextXAlignment.Left, 15)
+        local footLbl = Lk(apiCard1, "SEBAS " .. VERSION_TAG .. " · ⚡ KILO AI · by IKKYU", UDim2.new(1, -16, 0, 12), UDim2.fromOffset(10, 434), 8, RF, "T2", Enum.TextXAlignment.Left, 15)
 
         -- ─── updateKeyDots: จุดสถานะแต่ละคีย์ ───
         local function updateKeyDots()
@@ -5539,8 +5038,7 @@ do
                         local r = keyRows[i]
                         if r then
                                 local isActive = i <= S.activeKeys
-                                local hasKey = (type(S.keys[i]) == "string" and #S.keys[i] >= 10)
-                                        or (i == 1 and EP.isLocal() and S.connected)
+                                local hasKey = type(S.keys[i]) == "string" and #S.keys[i] >= 10
                                 local err = S.keyErr[i]
                                 local dry = S.keyDry[i]
 
@@ -5582,38 +5080,6 @@ do
         end
         updateKeyDots()
 
-        -- ─── applyModeLayout: 🖥️ Local AI = ปิดระบบคีย์ทั้งหมด · ☁️ คลาวด์ = คืนระบบคีย์ ───
-        --   local:  ซ่อน slider จำนวนคีย์ + ป้ายลำดับคีย์ + ช่องคีย์ทั้ง 10 ช่อง
-        --           โชว์แผงสถานะ Local AI แทน แล้วย่อการ์ดให้กระชับ
-        --   cloud:  คืนทุกอย่างตามเลย์เอาต์เดิม
-        local CARD_H_CLOUD, CARD_H_LOCAL = 486, 286
-        local function applyModeLayout()
-                local isL = EP.isLocal() == true
-                skRow.Visible = not isL
-                orderLbl.Visible = not isL
-                for i = 1, MAX_KEYS do
-                        local r = keyRows[i]
-                        if r then r.row.Visible = not isL end
-                end
-                localPanel.Visible = isL
-                provLbl.Position = UDim2.fromOffset(8, isL and 18 or 60)
-                provScroll.Position = UDim2.fromOffset(8, isL and 32 or 74)
-                baseRow.Position = UDim2.fromOffset(8, isL and 64 or 106)
-                connBtn.Position = UDim2.new(1, -114, 0, isL and 212 or 414)
-                statusLbl.Position = UDim2.fromOffset(10, isL and 216 or 418)
-                creditLbl.Position = UDim2.fromOffset(10, isL and 246 or 448)
-                footLbl.Position = UDim2.fromOffset(10, isL and 262 or 464)
-                connBtn.Text = isL and "🔗  Connect Local AI" or "🔗  Connect All"
-                apiCard1.Size = UDim2.new(1, -3, 0, isL and CARD_H_LOCAL or CARD_H_CLOUD)
-                if isL then
-                        if S.connected and type(S.localStatTxt) == "string" and #S.localStatTxt > 0 then
-                                UIX.setLocalStat(S.localStatTxt, C.OK)
-                        else
-                                UIX.setLocalStat("ยังไม่เชื่อมต่อ — กด 🔗 Connect ได้เลย ไม่ต้องใส่คีย์", C.T2)
-                        end
-                end
-        end
-        applyModeLayout()
 
         connBtn.MouseButton1Click:Connect(function()
                 if doConnect then doConnect() end
@@ -5627,35 +5093,6 @@ do
         --       จนกินโควตา rate-limit ของคลาวด์ → แชทไปติด 429 จริงจัง ทั้งที่คีย์ปกติ)
         UIX.refreshKeyStatus = function(silent)
                 if not S.connected then return end
-                -- 🖥️ Local AI: ปิดระบบคีย์ — ตรวจเซิร์ฟเวอร์แบบเงียบแทน (ไม่ยุ่งกับคีย์)
-                if EP.isLocal() then
-                        task.spawn(function()
-                                local okL, _, perrL = localProbe()
-                                if okL then
-                                        UIX.statusLbl.Text = "● Connected ✓ (Local AI)"
-                                        UIX.statusLbl.TextColor3 = C.OK
-                                elseif perrL == "AUTH" then
-                                        -- เซิร์ฟเวอร์ตอบ 401 = ขอ token (ไม่ใช่เซิร์ฟเวอร์ดับ)
-                                        S.connected = false
-                                        UIX.statusLbl.Text = "● Local AI ขอ token — กรอกช่อง 🔑 Token"
-                                        UIX.statusLbl.TextColor3 = C.NO
-                                        pillDot.BackgroundColor3 = C.NO
-                                        if UIX.setLocalStat then
-                                                UIX.setLocalStat("🔒 เซิร์ฟเวอร์ขอ token (401) — วาง URL ที่มี #token=... หรือกรอกช่อง Token", C.NO)
-                                        end
-                                else
-                                        S.connected = false
-                                        UIX.statusLbl.Text = "● Local AI ต่อไม่ได้ — เซิร์ฟเวอร์ไม่ตอบ"
-                                        UIX.statusLbl.TextColor3 = C.NO
-                                        pillDot.BackgroundColor3 = C.NO
-                                        if UIX.setLocalStat then
-                                                UIX.setLocalStat("❌ หลุดการเชื่อมต่อ — เซิร์ฟเวอร์ไม่ตอบ กด Connect ใหม่", C.NO)
-                                        end
-                                end
-                                if updateHUD then pcall(updateHUD) end
-                        end)
-                        return
-                end
                 -- ☁️ คลาวด์: เพิ่งคุยสำเร็จ → ไม่ต้องตรวจ (คีย์ใช้ได้แน่นอน + ประหยัดโควตา)
                 if S.lastOKT and (tick() - S.lastOKT) < 120 then return end
                 local actN = math.clamp(tonumber(S.activeKeys) or 1, 1, MAX_KEYS)
@@ -5720,159 +5157,42 @@ do
         UIX.updateKeyDots = updateKeyDots
         UIX.keyBox = keyRows[1].box
 
-        -- ─── refreshProviderUI: หน้าตาทั้งการ์ดตามตัวเลือกปัจจุบัน (ชิป/placeholder/เครดิต) ───
-        --   ★ ชิป active ตาม S.activeProv (ค่ายที่กดไว้) — URL กำหนดเองของค่ายนั้นก็ยัง active
+        -- ─── refreshProviderUI: หน้าตาการ์ดตาม gateway เดียว (Kilo AI) ───
         local function refreshProviderUI()
-                local cur = EP.provider()
                 baseBox.Text = (type(S.baseURL) == "string" and #S.baseURL > 3) and S.baseURL or EP.base()
-                -- placeholder ช่อง Base URL ตามค่าย — บอกให้เห็นว่าพิมพ์ URL เองได้ทุกค่าย
-                if EP.isLocal() then
-                        baseBox.PlaceholderText = "🖥️ Base URL — เช่น http://localhost:11434 (Ollama) · http://localhost:12434 (Docker Model Runner)"
-                elseif cur and cur.id == "ollama" then
-                        baseBox.PlaceholderText = "🦙 Base URL — https://ollama.com/api (พิมพ์ URL อื่นแทนได้)"
-                elseif cur and cur.id == "openrouter" then
-                        baseBox.PlaceholderText = "🔀 Base URL — https://openrouter.ai/api/v1 (พิมพ์ URL อื่นแทนได้)"
-                else
-                        baseBox.PlaceholderText = "✏️ Base URL ของคุณ — เช่น https://your-api.com/v1 · http://my-vps.com:11434 (Ollama ระยะไกล)"
-                end
-                -- 🖥️ Local AI: ป้ายกลางการ์ดบอกว่าไม่ต้องใช้คีย์ (เน้นให้ใช้ได้ทันที)
-                orderLbl.Text = EP.isLocal()
-                        and "🖥️ Local AI — เซิร์ฟเวอร์ในเครื่อง (Ollama/DMR/LM Studio) ไม่ต้องใช้คีย์ กด Connect ได้เลย"
-                        or "ลำดับคีย์: ใช้ #1 จนติดลิมิต → ข้ามไป #2 → #3 ... (สลับให้เอง)"
+                baseBox.PlaceholderText = "⚡ Base URL — https://ai-gateway.kilo.ai/api/v1 (แก้ได้ถ้าจะใช้เซิร์ฟเวอร์อื่น)"
                 for i = 1, MAX_KEYS do
                         local r = keyRows[i]
                         if r then
-                                if EP.isLocal() then
-                                        r.box.PlaceholderText = "เซิร์ฟเวอร์ในเครื่อง — ไม่ต้องใส่คีย์"
-                                elseif cur and cur.keyurl then
-                                        r.box.PlaceholderText = "API key " .. i .. " (" .. cur.keyurl .. ")"
-                                else
-                                        r.box.PlaceholderText = "API key " .. i
-                                end
+                                r.box.PlaceholderText = "API key " .. i .. " (app.kilo.ai)"
                         end
                 end
-                for pid, ch in pairs(provChips) do
-                        local active = cur and cur.id == pid
-                        ch.BackgroundColor3 = active and C.AC or C.CD
-                        ch.TextColor3 = active and Color3.fromRGB(255, 255, 255) or C.T1
-                end
-                creditLbl.Text = (cur and (cur.icon .. "  " .. cur.name) or (EP.isLocal() and "🖥️  Local AI" or "🌐  Custom API"))
-                        .. ": — (กด Connect All เพื่อตรวจ)"
-                -- 🖥️ Local AI: ปิดระบบคีย์ทั้งหมด (ซ่อน slider/ช่องคีย์ โชว์แผง local แทน)
-                applyModeLayout()
-                -- ปุ่ม Auto: local → กลายเป็นปุ่มต่อ Local AI (ไม่ต้องสร้างคีย์)
-                if UIX.setAutoKeyBtn then UIX.setAutoKeyBtn() end
-                -- แถว "พิมพ์ชื่อโมเดลเอง" (การ์ด AI MODEL) โชว์เฉพาะ Local AI
-                --   (การ์ดสร้างทีหลังฟังก์ชันนี้ — กันครั้งแรกที่ยังไม่มี)
-                if UIX.setLocalModelUI then UIX.setLocalModelUI() end
+                creditLbl.Text = "⚡  Kilo AI: — (กด Connect เพื่อตรวจ)"
         end
 
-        -- ─── applyProvider: กดชิป → สลับ Base URL + ล้างแคชโมเดล + รีเฟรชการ์ด ───
-        --   ★ URL ที่พิมพ์เองของแต่ละช่องถูกจำไว้ (S.providerURLs) — สลับชิปไปมา
-        --     แล้วกลับมา URL ไม่หาย (เดิม: กดชิป = ทับ URL เดิมทันที เจ้าของเสีย URL ที่ตั้งไว้)
-        local function applyProvider(p)
-                if p then
-                        S.activeProv = p.id
-                        local mem = type(S.providerURLs[p.id]) == "string" and S.providerURLs[p.id] or ""
-                        if p.id == "custom" then
-                                -- ✏️ Custom: มี URL ที่เคยพิมพ์ → โหลดกลับ · ยังไม่มี → คง URL เดิมรอพิมพ์
-                                if #mem > 3 then
-                                        S.baseURL = mem
-                                else
-                                        pcall(function() baseBox:CaptureFocus() end)
-                                end
-                        else
-                                S.baseURL = (#mem > 3) and mem or (p.url == EP.DEFAULT and "" or p.url)
-                        end
-                        saveSettings()
-                end
-                -- สลับค่าย = ต้องต่อใหม่ (ล้างสถานะเดิม + ล้างแคชโมเดลของค่ายเดิม)
-                S.connected = false; S.localStatTxt = nil
-                if updateHUD then pcall(updateHUD) end
-                OR.models = {}; OR.lastFetch = 0
-                refreshProviderUI()
-                if UIX.updateKeyDots then UIX.updateKeyDots() end
-                if p then
-                        if p.id == "custom" then
-                                local memC = type(S.providerURLs.custom) == "string" and S.providerURLs.custom or ""
-                                if #memC > 3 then
-                                        notify("🌐 Provider", "กลับมาใช้ URL ของคุณ ✏️\n" .. memC .. "\n(จำไว้ให้เสมอ — สลับชิปไปมา URL ไม่หาย)", "ok")
-                                else
-                                        notify("🌐 Provider", "สลับเป็น ✏️ Custom — พิมพ์ Base URL เซิร์ฟเวอร์ของคุณลงช่อง Base URL\n(ค่ายไหนก็ได้ — Groq/DeepSeek/VPS/Ollama ระยะไกล ฯลฯ) แล้วกด Connect", "ok")
-                                end
-                        else
-                                notify("🌐 Provider", "สลับเป็น " .. p.icon .. " " .. p.name .. " — กด Connect เพื่อใช้งาน", "ok")
-                        end
-                        SND.play("success")
-                end
-        end
-
-        -- กดชิป = เลือก provider (Base URL เปลี่ยนตาม โมเดลดึงสดใหม่)
-        for _, p in ipairs(PROVIDERS) do
-                local chip = provChips[p.id]
-                if chip then
-                        chip.MouseButton1Click:Connect(function()
-                                SND.play("click")
-                                applyProvider(p)
-                        end)
-                end
-        end
-
-        -- พิมพ์ Base URL เอง → บันทึก + รีเฟรชชิป/placeholder ตามค่าที่พิมพ์
-        --   ★ ตั้ง Base URL เองได้ทุกค่าย (ไม่ใช่แค่ของ Ollama): URL ที่พิมพ์ถูกจำเป็นของ
-        --     ค่ายที่ active + สลับชิปให้เองตาม URL (preset ค่ายไหน = ชิปค่ายนั้น ·
-        --     เครื่องในบ้าน = ชิป Local AI · อื่น ๆ = ชิป ✏️ Custom)
+        -- พิมพ์ Base URL เอง → บันทึก (ล้าง fragment ให้) + ล้างแคชโมเดล
+        --   ⚡ Kilo เป็น gateway เดียว — URL อื่นที่พิมพ์ = คลาวด์ OpenAI-compatible อื่น
         baseBox.FocusLost:Connect(function()
                 if type(baseBox.Text) ~= "string" then return end
                 local hadFrag = baseBox.Text:find("#", 1, true) ~= nil
-                -- ★ #token=... ใน URL = token ยืนยันตัวของเซิร์ฟเวอร์ local (เช่น .../#token=llmp_xxx)
-                --   ไม่ใช่ขยะ — แยกออกเก็บไว้ยิง API (Bearer) แล้วค่อยล้าง URL ให้สะอาด
-                local tok = baseBox.Text:match("#[%w_]-token=([%w_%-%.]+)")
                 local nb = baseBox.Text:gsub("%s+", ""):gsub("#.*$", ""):gsub("/+$", "")
                 local old = EP.base()
                 baseBox.Text = #nb > 3 and nb or EP.DEFAULT
                 S.baseURL = baseBox.Text == EP.DEFAULT and "" or baseBox.Text
-                if tok and #tok >= 8 then
-                        S.localToken = tok
-                        if UIX.setTokBox then UIX.setTokBox(tok) end
-                end
-                -- ★ จำ URL นี้เป็นของค่ายที่ active + สลับชิปให้เองตาม URL ที่พิมพ์
-                local prevProv = S.activeProv
-                local matchedPreset = nil
-                for _, pp in ipairs(PROVIDERS) do
-                        if pp.id ~= "custom" and nb == pp.url then matchedPreset = pp.id end
-                end
-                if matchedPreset then
-                        S.activeProv = matchedPreset
-                        S.providerURLs[matchedPreset] = nil   -- URL = preset → ใช้ preset ของค่ายนั้น
-                elseif EP.isLocal() then
-                        S.activeProv = "ollamalocal"
-                        S.providerURLs.ollamalocal = (#nb > 3 and nb ~= PROVIDERS[1].url) and nb or nil
-                else
-                        S.activeProv = "custom"
-                        S.providerURLs.custom = (#nb > 3 and nb ~= EP.DEFAULT) and nb or nil
-                end
                 saveSettings()
                 if hadFrag then
-                        if tok and #tok >= 8 then
-                                notify("🌐 Base URL", "แยก token ออกจาก URL ให้แล้ว ✅\nเก็บไว้ใช้ยิง API ในโหมด Local AI อัตโนมัติ (แก้ได้ในช่อง 🔑 Token ด้านล่าง)", "ok")
-                        else
-                                notify("🌐 Base URL", "ล้างส่วน #... ออกจาก URL ให้แล้ว\n(fragment ของหน้าเว็บ — ไม่ใช้กับ API ตรง ๆ)", "ok")
-                        end
+                        notify("⚡ Base URL", "ล้างส่วน #... ออกจาก URL ให้แล้ว\n(fragment ของหน้าเว็บ — ไม่ใช้กับ API ตรง ๆ)", "ok")
                 end
                 if nb ~= old and #nb > 3 then
-                        -- เปลี่ยน Base URL → ล้างแคชโมเดลเดิม + สถานะ local ให้ดึง/ต่อใหม่จาก URL ใหม่
-                        S.localStatTxt = nil
+                        -- เปลี่ยน Base URL → ล้างแคชโมเดลเดิม ต่อใหม่จาก URL ใหม่
+                        S.connected = false
                         OR.models = {}; OR.lastFetch = 0
+                        statusLbl.Text = "● Disconnected — กด Connect ใหม่"
+                        statusLbl.TextColor3 = C.NO
+                        pillDot.BackgroundColor3 = C.NO
+                        if updateHUD then pcall(updateHUD) end
                         refreshProviderUI()
-                        local curP = EP.provider()
-                        if curP and S.activeProv ~= prevProv then
-                                notify("🌐 Base URL", "บันทึกแล้ว — สลับเป็น " .. curP.icon .. " " .. curP.name
-                                        .. " ให้อัตโนมัติ\nURL นี้ถูกจำไว้เป็นของ" .. curP.name
-                                        .. " (สลับชิปไปมาแล้วกลับมา URL ไม่หาย) — กด Connect เพื่อใช้งาน", "ok")
-                        else
-                                notify("🌐 Base URL", "บันทึกแล้ว — กด Connect เพื่อใช้งาน", "ok")
-                        end
+                        notify("⚡ Base URL", "บันทึกแล้ว — กด Connect เพื่อใช้งาน", "ok")
                         SND.play("success")
                 end
         end)
@@ -5887,75 +5207,13 @@ do
         mkLabel(apiCard2, "AI MODEL", 4)
         local currentModelLbl = Lk(apiCard2, "Current: " .. S.currentModel, UDim2.new(1, -16, 0, 14), UDim2.fromOffset(10, 20), 9, RF, "AC", Enum.TextXAlignment.Left, 15)
         currentModelLbl.TextTruncate = Enum.TextTruncate.AtEnd
-        local modelBtn = mkBtn(apiCard2, "🤖  Select Model  ·  ดึงสดจาก Base URL", UDim2.new(1, -16, 0, 30), UDim2.fromOffset(8, 40), "soft", 10, 16)
+        local modelBtn = mkBtn(apiCard2, "🤖  Select Model  ·  ดึงสดจาก Kilo AI (464+ โมเดล)", UDim2.new(1, -16, 0, 30), UDim2.fromOffset(8, 40), "soft", 10, 16)
         modelBtn.MouseButton1Click:Connect(function()
                 if UIX.openModelSelector then UIX.openModelSelector() end
         end)
         UIX.currentModelLbl = currentModelLbl
         modelBtn.Name = "ModelBtn"
         UIX.modelBtn = modelBtn
-
-        -- ─── ✏️ พิมพ์ชื่อโมเดลเอง — แสดงเฉพาะโหมด Local AI ───
-        --   (Ollama เครื่องตัวเอง / LM Studio / llama.cpp ฯลฯ)
-        --   ใช้กรณีรายการโมเดลดึงมาไม่ครบ หรืออยากระบุชื่อเองเลย
-        local manRow = Instance.new("Frame", apiCard2)
-        manRow.Name = "ManualModelRow"
-        manRow.Size = UDim2.new(1, -16, 0, 30)
-        manRow.Position = UDim2.fromOffset(8, 74)
-        manRow.BackgroundTransparency = 1; manRow.ZIndex = 15
-        manRow.Visible = false
-
-        local manBox = Instance.new("TextBox", manRow)
-        manBox.Name = "ManualModelBox"
-        manBox.Size = UDim2.new(1, -68, 1, 0)
-        manBox.BackgroundColor3 = C.CD; manBox.BorderSizePixel = 0
-        manBox.PlaceholderText = "✏️  ชื่อโมเดลของ AI ในเครื่อง เช่น llama3.2"
-        manBox.Text = ""; manBox.TextColor3 = C.T1; manBox.PlaceholderColor3 = C.T2
-        manBox.Font = Enum.Font.Code; manBox.TextSize = 9
-        manBox.TextTruncate = Enum.TextTruncate.AtEnd
-        manBox.ZIndex = 16; manBox.ClearTextOnFocus = false
-        themed(manBox, "BackgroundColor3", "CD")
-        themed(manBox, "TextColor3", "T1")
-        Instance.new("UICorner", manBox).CornerRadius = UDim.new(0, 6)
-        Sk(manBox, "BD", 1, 0.45)
-
-        local manBtn = mkBtn(manRow, "✓  ใช้", UDim2.fromOffset(60, 30), UDim2.new(1, -60, 0, 0), "accent", 10, 16)
-        manBtn.Name = "ManualModelBtn"
-
-        -- ใช้ชื่อโมเดลที่พิมพ์เอง (แก้ S.currentModel + MODEL + บันทึก + แจ้งเตือน)
-        --   ใช้ร่วมกับ modal เลือกโมเดล (p09) — เรียกผ่าน UIX.applyManualModel
-        UIX.applyManualModel = function(t)
-                if type(t) ~= "string" then return false end
-                t = t:gsub("%s+", "")
-                if #t < 1 then
-                        notify("✏️ Model", "พิมพ์ชื่อโมเดลก่อนกดใช้", "warn")
-                        SND.play("error")
-                        return false
-                end
-                S.currentModel = t; MODEL = t
-                UIX.currentModelLbl.Text = "Current: " .. t
-                saveSettings()
-                notify("✏️ Model", "ใช้โมเดล (พิมพ์เอง): " .. t, "ok")
-                SND.play("success")
-                if updateHUD then pcall(updateHUD) end
-                return true
-        end
-
-        manBtn.MouseButton1Click:Connect(function()
-                UIX.applyManualModel(tostring(manBox.Text or ""))
-        end)
-        manBox.FocusLost:Connect(function(enter)
-                if enter then UIX.applyManualModel(tostring(manBox.Text or "")) end
-        end)
-
-        -- ซ่อน/โชว์แถวพิมพ์เองตามโหมด Local + ปรับความสูงการ์ดให้พอดี
-        UIX.setLocalModelUI = function()
-                local isL = EP.isLocal()
-                manRow.Visible = isL
-                apiCard2.Size = UDim2.new(1, -3, 0, isL and 120 or 86)
-                if isL then manBox.Text = S.currentModel end
-        end
-        UIX.setLocalModelUI()
 end
 
 -- ─── HTTP DEBUG + AUTO SETUP ───
@@ -5975,48 +5233,31 @@ do
                                 return
                         end
                         local key = (type(UIX.keyBox.Text) == "string" and UIX.keyBox.Text or ""):gsub("%s+", "")
-                        -- 🖥️ Local AI + มี token ของเซิร์ฟเวอร์ → ใช้ token แทนคีย์คลาวด์ที่ค้างช่อง
-                        --   (กัน Bearer คีย์เก่าของค่ายอื่นไปโดนเซิร์ฟเวอร์ local จนได้ 401)
-                        local tokT = EP.tok()
-                        local testUrl = (tokT or #key >= 10 or EP.oai()) and EP.tags() or EP.ver()
-                        local headers = {}
-                        if tokT then
-                                headers["Authorization"] = "Bearer " .. tokT
-                        elseif #key >= 10 then
-                                headers["Authorization"] = "Bearer " .. key
-                        end
-                        local ok, res = pcall(Http, { Url = testUrl, Method = "GET", Headers = headers })
-                        local rr = normRes(res)
-                        if ok and rr and rr.status > 0 then
-                                local s = rr.status
-                                if s == 200 then
-                                        dbStatusLbl.Text = "✅ HTTP OK — Base URL ตอบสนอง" .. (tokT and " · token ใช้ได้!" or (#key >= 10 and " · key #1 ใช้ได้!" or "!")); dbStatusLbl.TextColor3 = C.OK
-                                elseif s == 401 then
-                                        dbStatusLbl.Text = tokT and "✅ HTTP OK — token ไม่ถูกต้อง (401)" or "✅ HTTP OK — key invalid (401)"; dbStatusLbl.TextColor3 = C.WN
-                                elseif s == 429 then
-                                        dbStatusLbl.Text = "✅ HTTP OK — rate limited (คีย์ถูกต้อง)"; dbStatusLbl.TextColor3 = C.WN
-                                else
-                                        dbStatusLbl.Text = "⚠️ HTTP sent — status " .. tostring(s); dbStatusLbl.TextColor3 = C.WN
-                                end
+                        -- ⚡ Kilo: ตรวจผ่าน fastTest (POST แชทจิ๋ว kilo-auto/free)
+                        --   200 = ใช้ได้ · 401 = คีย์เสีย · ไม่มีคีย์ = โหมดฟรี
+                        local okT, _, codeT = fastTest(key)
+                        if okT then
+                                dbStatusLbl.Text = "✅ HTTP OK — " .. (#key >= 10 and "key #1 ใช้ได้!" or "โหมดฟรีใช้ได้เลย (ไม่ต้องมีคีย์)!"); dbStatusLbl.TextColor3 = C.OK
+                        elseif codeT == "401" or codeT == "403" then
+                                dbStatusLbl.Text = "✅ HTTP OK — key invalid (" .. codeT .. ")"; dbStatusLbl.TextColor3 = C.WN
+                        elseif codeT == "429" then
+                                dbStatusLbl.Text = "✅ HTTP OK — rate limited (คีย์ถูกต้อง)"; dbStatusLbl.TextColor3 = C.WN
+                        elseif codeT == "402" then
+                                dbStatusLbl.Text = "✅ HTTP OK — เครดิตหมด (402)"; dbStatusLbl.TextColor3 = C.WN
                         else
-                                dbStatusLbl.Text = "❌ HTTP call failed"; dbStatusLbl.TextColor3 = C.NO
+                                dbStatusLbl.Text = "❌ ต่อ Kilo ไม่ได้ (" .. tostring(codeT) .. ") — เช็คเน็ต/Base URL"; dbStatusLbl.TextColor3 = C.NO
                         end
                 end)
         end)
 
         local autoBtn = mkBtn(dbCard, "⚡  Auto Create API Key", UDim2.new(1, -16, 0, 28), UDim2.fromOffset(8, 78), "accent", 10, 16)
         autoBtn.Name = "AutoKeyBtn"
-        -- 🖥️ Local AI: ปุ่มนี้กลายเป็น "ต่อ Local AI" — ไม่ต้องสร้างคีย์
         UIX.setAutoKeyBtn = function()
-                autoBtn.Text = EP.isLocal() and "🖥️  ต่อ Local AI (ไม่ต้องใช้คีย์)" or "⚡  Auto Create API Key"
+                autoBtn.Text = "⚡  Auto Create API Key"
         end
         UIX.setAutoKeyBtn()
         autoBtn.MouseButton1Click:Connect(function()
-                if EP.isLocal() then
-                        if doConnect then doConnect() end
-                else
-                        if UIX.startAutoKey then UIX.startAutoKey() end
-                end
+                if UIX.startAutoKey then UIX.startAutoKey() end
         end)
 end
 
@@ -6301,7 +5542,7 @@ do
 
         local aboutCard = mkCard(pgSet, 64, 3)
         mkLabel(aboutCard, "ABOUT", 4)
-        Lk(aboutCard, "SEBAS AI " .. VERSION_TAG .. " · Local AI · Ollama · OpenRouter", UDim2.new(1, -16, 0, 13), UDim2.fromOffset(10, 18), 8, RF, "T1", Enum.TextXAlignment.Left, 15)
+        Lk(aboutCard, "SEBAS AI " .. VERSION_TAG .. " · ⚡ Kilo AI Gateway", UDim2.new(1, -16, 0, 13), UDim2.fromOffset(10, 18), 8, RF, "T1", Enum.TextXAlignment.Left, 15)
         Lk(aboutCard, "by IKKYU — premium, smooth, lightweight, mobile-first", UDim2.new(1, -16, 0, 13), UDim2.fromOffset(10, 33), 8, RF, "T2", Enum.TextXAlignment.Left, 15)
         Lk(aboutCard, "ลาก: เส้นล่าง/แถบบน · ย่อ: ปุ่ม — · ขยาย: แตะ pill · ปรับขนาด: มุมซ้ายล่าง", UDim2.new(1, -16, 0, 13), UDim2.fromOffset(10, 47), 7, RF, "T2", Enum.TextXAlignment.Left, 15)
 
@@ -7040,11 +6281,11 @@ end
 do -- p09 MODALS+CONNECT (locals หมดอายุตอนจบ part)
 
 -- ═══════════════════════════════════════════════════════════════
--- MODEL REGISTRY — ดึงโมเดลสดจาก {Base URL}
---   • Local AI / Ollama Cloud (native):  /tags  (models[] + details{})
---   • OpenRouter (/v1):  /models (data[])
---     — ส่งราคามาด้วย (pricing.prompt/completion)
---       จะเรียง "ถูกสุดก่อน → แพงลงไปตามลำดับ" อัตโนมัติ
+-- MODEL REGISTRY — ⚡ ดึงโมเดลสดจาก {Base URL}/models (Kilo AI)
+--   • ตอบแบบ OpenAI-compatible: data[] {id, name, context_length}
+--     พร้อม pricing.prompt/completion ($/token แบบ string เหมือน OpenRouter)
+--     → เรียง "ถูกสุดก่อน → แพงลงไปตามลำดับ" อัตโนมัติ (⭐ FREE ก่อนเสมอ)
+--   • โมเดลฟรี (kilo-auto/free ฯลฯ) pricing = "0" → ⭐ FREE ขึ้นก่อน
 -- ═══════════════════════════════════════════════════════════════
 OR = { models = {}, lastFetch = 0, sortedByPrice = false } -- global: ใช้ข้าม part
 
@@ -7089,19 +6330,13 @@ OR.fetchModels = function(silent)
         if not Http or not HttpService then return false end
         local ok, res = pcall(function()
                 local hdrs = {}
-                if EP.isLocal() then
-                        -- 🖥️ Local AI: ใช้ token ของเซิร์ฟเวอร์ (ถ้ามี) เท่านั้น — ไม่ยุ่งกับคีย์
-                        --   คลาวด์ที่ค้างช่องอยู่ (กัน Bearer คีย์เก่าไปโดนเซิร์ฟเวอร์ local จน 401)
-                        local tok = EP.tok()
-                        if tok then hdrs["Authorization"] = "Bearer " .. tok end
-                else
-                        local firstKey = nil
-                        for i = 1, math.clamp(tonumber(S.activeKeys) or 1, 1, MAX_KEYS) do
-                                if type(S.keys[i]) == "string" and #S.keys[i] >= 10 then firstKey = S.keys[i]; break end
-                        end
-                        if not firstKey and type(S.key) == "string" and #S.key >= 10 then firstKey = S.key end
-                        if firstKey then hdrs["Authorization"] = "Bearer " .. firstKey end
+                local firstKey = nil
+                for i = 1, math.clamp(tonumber(S.activeKeys) or 1, 1, MAX_KEYS) do
+                        if type(S.keys[i]) == "string" and #S.keys[i] >= 10 then firstKey = S.keys[i]; break end
                 end
+                if not firstKey and type(S.key) == "string" and #S.key >= 10 then firstKey = S.key end
+                if firstKey then hdrs["Authorization"] = "Bearer " .. firstKey end
+                -- ไม่มีคีย์ = โหมดฟรี: Kilo เปิด /models ให้ดูได้โดยไม่ต้องมีคีย์
                 return Http({ Url = EP.tags(), Method = "GET", Headers = hdrs })
         end)
         local r = normRes(res)
@@ -7113,29 +6348,8 @@ OR.fetchModels = function(silent)
         local dok = pcall(function() d = HttpService:JSONDecode(r.body) end)
         if not dok or type(d) ~= "table" then return false end
         local list = {}
-        if type(d.models) == "table" then
-                -- Ollama /api/tags → models[] {name, model, size, modified_at, details{}}
-                for _, m in ipairs(d.models) do
-                        if type(m) == "table" then
-                                local id = (type(m.model) == "string" and m.model ~= "") and m.model or tostring(m.name or "")
-                                if id ~= "" then
-                                        local det = type(m.details) == "table" and m.details or {}
-                                        list[#list + 1] = {
-                                                id = id,
-                                                name = tostring(m.name or id):gsub(":latest$", ""),
-                                                params = tostring(det.parameter_size or ""),
-                                                quant = tostring(det.quantization_level or ""),
-                                                family = tostring(det.family or ""),
-                                                size = tonumber(m.size) or 0,
-                                                modified = tostring(m.modified_at or ""),
-                                                ctx = 0,
-                                                pin = -1, pout = -1,   -- ราคา $/token (มีเฉพาะค่ายที่ส่งมา)
-                                        }
-                                end
-                        end
-                end
-        elseif type(d.data) == "table" then
-                -- OpenAI-compatible /models → data[] {id, name, context_length, pricing{}}
+        if type(d.data) == "table" then
+                -- ⚡ Kilo /models → data[] {id, name, context_length, pricing{}} (OpenAI-compatible)
                 for _, m in ipairs(d.data) do
                         if type(m) == "table" and type(m.id) == "string" then
                                 local pin, pout = -1, -1
@@ -7153,8 +6367,8 @@ OR.fetchModels = function(silent)
                         end
                 end
         end
-        -- เรียงลำดับ: ค่ายที่ส่งราคามา (OpenRouter) → ถูกสุดก่อน ไล่แพงลงไปตามลำดับ
-        --   ค่ายที่ไม่ส่งราคา (Local AI/Ollama Cloud) → เรียงตามชื่อตามเดิม
+        -- เรียงลำดับ: Kilo ส่งราคามากับทุกโมเดล → ถูกสุดก่อน ไล่แพงลงไปตามลำดับ
+        --   (ไม่มีข้อมูลราคา = -1 → ไปท้ายสุด · ราคา 0 = ⭐ FREE ขึ้นก่อนเสมอ)
         local hasPrice = false
         for _, m in ipairs(list) do
                 if m.pin >= 0 then hasPrice = true; break end
@@ -7344,50 +6558,6 @@ do
         mList.Padding = UDim.new(0, 3)
         Instance.new("UIPadding", mScroll).PaddingTop = UDim.new(0, 3)
 
-        -- ─── ✏️ พิมพ์ชื่อโมเดลเอง — แสดงเฉพาะโหมด Local AI ───
-        --   (เซิร์ฟเวอร์ในเครื่อง: Ollama localhost / LM Studio / llama.cpp ฯลฯ)
-        --   ใช้ตอนรายการดึงมาไม่ตรง หรืออยากฟอร์สชื่อโมเดลเอง
-        local manRow = Instance.new("Frame", modelModal)
-        manRow.Name = "MManualRow"
-        manRow.Size = UDim2.new(1, -16, 0, 30)
-        manRow.Position = UDim2.fromOffset(8, 78)
-        manRow.BackgroundTransparency = 1
-        manRow.Visible = false
-        manRow.ZIndex = 62
-
-        local manBox = Instance.new("TextBox", manRow)
-        manBox.Name = "MManualBox"
-        manBox.Size = UDim2.new(1, -64, 1, -2)
-        manBox.Position = UDim2.fromOffset(0, 1)
-        manBox.BackgroundColor3 = C.CD; manBox.BorderSizePixel = 0
-        manBox.PlaceholderText = "✏️  พิมพ์ชื่อโมเดลเอง เช่น llama3.2, gpt-oss:20b"
-        manBox.Text = ""; manBox.TextColor3 = C.T1; manBox.PlaceholderColor3 = C.T2
-        manBox.Font = Enum.Font.Code; manBox.TextSize = 9
-        manBox.TextTruncate = Enum.TextTruncate.AtEnd
-        manBox.ZIndex = 63; manBox.ClearTextOnFocus = false
-        themed(manBox, "BackgroundColor3", "CD")
-        themed(manBox, "TextColor3", "T1")
-        Instance.new("UICorner", manBox).CornerRadius = UDim.new(0, 8)
-        Sk(manBox, "BD", 1, 0.45)
-
-        local manBtn = mkBtn(manRow, "✓  ใช้", UDim2.fromOffset(56, 28), UDim2.new(1, -56, 0, 1), "accent", 9, 63)
-        manBtn.Name = "MManualBtn"
-
-        -- จัดเลย์เอาต์ตามโหมด: local → มีแถวพิมพ์เอง (เลื่อน status/ลิสต์ลง) · ปกติ → เหมือนเดิม
-        local function layoutManual()
-                local isL = EP.isLocal()
-                manRow.Visible = isL
-                if isL then
-                        manBox.Text = S.currentModel
-                        mStatus.Position = UDim2.fromOffset(12, 112)
-                        mScroll.Position = UDim2.fromOffset(4, 130)
-                        mScroll.Size = UDim2.new(1, -8, 1, -206)
-                else
-                        mStatus.Position = UDim2.fromOffset(12, 78)
-                        mScroll.Position = UDim2.fromOffset(4, 96)
-                        mScroll.Size = UDim2.new(1, -8, 1, -172)
-                end
-        end
 
         local mDetail = F(modelModal, UDim2.new(1, -16, 0, 66), UDim2.fromOffset(8, mH - 74), C.AREA, 8, 61)
         themed(mDetail, "BackgroundColor3", "AREA")
@@ -7506,8 +6676,7 @@ do
                 local cap, drawn = 150, 0
                 local prov = EP.provider()
                 local sortTxt = OR.sortedByPrice and "เรียงราคา: ถูกสุดก่อน" or "เรียงตามชื่อ"
-                local secTxt = (prov and (prov.icon .. " " .. prov.name) or "🤖 Custom") .. " · " .. sortTxt
-                if EP.isLocal() then secTxt = secTxt .. " · ✏️ พิมพ์ชื่อเองด้านบนได้" end
+                local secTxt = (prov and (prov.icon .. " " .. prov.name) or "⚡ Kilo AI") .. " · " .. sortTxt
                 mkSection(secTxt, totalN, C.AC)
                 for _, m in ipairs(shown) do
                         if drawn >= cap then break end
@@ -7517,8 +6686,7 @@ do
 
         function UIX.openModelSelector()
                 local prov = EP.provider()
-                mHdrLbl.Text = "🤖  SELECT MODEL — " .. string.upper(prov and prov.name or "custom")
-                layoutManual()   -- ✏️ แถวพิมพ์เอง (local) + จัดตำแหน่ง status/ลิสต์ให้พอดี
+                mHdrLbl.Text = "🤖  SELECT MODEL — " .. string.upper(prov and prov.name or "kilo ai")
                 renderModels()
                 openModal(modelModal)
                 if #OR.models == 0 or (tick() - OR.lastFetch) > 600 then
@@ -7558,20 +6726,6 @@ do
                 task.delay(0.15, function()
                         if searchT == now and modelModal.Visible then renderModels() end
                 end)
-        end)
-
-        -- ✏️ ใช้โมเดลที่พิมพ์เอง (local) — ผ่าน UIX.applyManualModel ของ p05
-        --   + อัปเดตแผงรายละเอียด + ปิด modal
-        local function applyMan()
-                if not (UIX.applyManualModel and UIX.applyManualModel(tostring(manBox.Text or ""))) then return end
-                setDetail({ id = S.currentModel, name = S.currentModel, params = "", quant = "",
-                        family = "", size = 0, modified = "", ctx = 0, pin = -1, pout = -1 })
-                renderModels()
-                closeModal(modelModal)
-        end
-        manBtn.MouseButton1Click:Connect(applyMan)
-        manBox.FocusLost:Connect(function(enter)
-                if enter then applyMan() end
         end)
 end
 
@@ -7733,8 +6887,8 @@ end
 
 
 -- ═══════════════════════════════════════════════════════════════
--- doConnect — 🖥️ Local AI: ตรวจเซิร์ฟเวอร์ตรง ๆ (ปิดระบบคีย์ทั้งหมด)
---            ☁️ คลาวด์: ทดสอบทุกคีย์ → ต่อได้ถ้า ≥1 ผ่าน
+-- doConnect — ⚡ Kilo AI: ทดสอบทุกคีย์ → ต่อได้ถ้า ≥1 ผ่าน
+--            ไม่มีคีย์เลย = ลองต่อโหมดฟรี (kilo-auto/free) ให้อัตโนมัติ
 -- ═══════════════════════════════════════════════════════════════
 do
         function doConnect(fromAuto)
@@ -7750,136 +6904,6 @@ do
 
                 S.thinking = false; S.nextReq = 0
 
-                -- ══ 🖥️ LOCAL AI — ปิดระบบคีย์ทั้งหมด: ตรวจเซิร์ฟเวอร์ตรง ๆ ไม่ยุ่งกับคีย์ ══
-                --   แม้ช่องคีย์จะมีข้อความค้างจากค่ายคลาวด์ก็ไม่ทดสอบ ไม่ส่ง Bearer คีย์คลาวด์
-                --   ★ ยกเว้นเซิร์ฟเวอร์ local ที่มี token ของตัวเอง (URL แบบ .../#token=llmp_xxx)
-                --     → แนบ Authorization: Bearer <token> ให้อัตโนมัติ (EP.tok)
-                --   localProbe ลอง localhost → 127.0.0.1 + ทุก flavor (Ollama/DMR/LM Studio) ให้เอง
-                if EP.isLocal() then
-                        -- ชื่อเซิร์ฟเวอร์ตาม flavor ของ Base URL (แสดงในสถานะ/แผง local)
-                        local function srvName()
-                                local b = EP.base():lower()
-                                if b:find("/engines/", 1, true) then return "Docker Model Runner" end
-                                if EP.oai() then return "OpenAI-compatible" end
-                                return "Ollama"
-                        end
-                        UIX.statusLbl.Text = "● กำลังต่อ Local AI..."
-                        UIX.statusLbl.TextColor3 = C.WN
-                        if UIX.setLocalStat then UIX.setLocalStat("⏳ กำลังเชื่อมต่อ " .. EP.base(), C.WN) end
-                        task.spawn(function()
-                                local ok, usedBase, perr = localProbe()
-                                if ok then
-                                        -- base ที่ต่อได้ต่างจากเดิม (fallback 127.0.0.1/สลับ flavor)
-                                        --   หรือ URL ที่บันทึกไว้ยังสกปรก (มี #fragment ติดมา) → จำ base ที่สะอาดลง settings
-                                        local rawDirty = type(S.baseURL) == "string" and S.baseURL:find("#", 1, true) ~= nil
-                                        if type(usedBase) == "string" and (usedBase ~= EP.base() or rawDirty) then
-                                                S.baseURL = usedBase
-                                                saveSettings()
-                                                if UIX.refreshProviderUI then UIX.refreshProviderUI() end
-                                        end
-                                        S.connected = true
-                                        S.key = ""; S.curKey = 1
-                                        S.keyOk[1] = true; S.keyErr[1] = nil; S.keyDry[1] = nil
-                                        local srvLbl = srvName()
-                                        local tokUse = EP.tok()
-                                        UIX.statusLbl.Text = "● Connected ✓ (Local AI · " .. srvLbl .. " · " .. (tokUse and "🔑 token" or "ไม่ใช้คีย์") .. ")"
-                                        UIX.statusLbl.TextColor3 = C.OK
-                                        pillDot.BackgroundColor3 = C.OK
-                                        updateHUD()
-                                        if not fromAuto then
-                                                notify("🔗 Connected", "Local AI (" .. srvLbl .. ") พร้อมใช้งาน — "
-                                                        .. (tokUse and "ยืนยันตัวผ่าน token ของเซิร์ฟเวอร์แล้ว 🔑" or "ไม่ต้องใช้คีย์"), "ok")
-                                        end
-                                        makeRing()
-                                        -- ชื่อเซิร์ฟเวอร์ + เวอร์ชั่น Ollama + จำนวนโมเดล → แผงสถานะ local
-                                        --   (🔑 แนบ token ของเซิร์ฟเวอร์ทุก request เมื่อมี — เหมือนแชทเปี๊ยบ)
-                                        task.spawn(function()
-                                                local tokV = EP.tok()
-                                                local verTxt, modelN = "", -1
-                                                if EP.oai() then
-                                                        -- DMR/LM Studio ไม่มี /version → ใช้ชื่อเซิร์ฟเวอร์เลย
-                                                        verTxt = srvLbl
-                                                else
-                                                        pcall(function()
-                                                                local okv, resv = pcall(function()
-                                                                        return Http({ Url = EP.ver(), Method = "GET",
-                                                                                Headers = tokV and { ["Authorization"] = "Bearer " .. tokV } or {} })
-                                                                end)
-                                                                local rv = normRes(resv)
-                                                                if okv and rv and rv.status == 200 then
-                                                                        local dv = HttpService:JSONDecode(rv.body)
-                                                                        if dv and type(dv.version) == "string" then verTxt = "Ollama " .. dv.version end
-                                                                end
-                                                        end)
-                                                end
-                                                pcall(function()
-                                                        local okm, resm = pcall(function()
-                                                                return Http({ Url = EP.tags(), Method = "GET",
-                                                                        Headers = tokV and { ["Authorization"] = "Bearer " .. tokV } or {} })
-                                                        end)
-                                                        local rm = normRes(resm)
-                                                        if okm and rm and rm.status == 200 then
-                                                                local dm = HttpService:JSONDecode(rm.body)
-                                                                if type(dm) == "table" then
-                                                                        if type(dm.models) == "table" then modelN = #dm.models
-                                                                        elseif type(dm.data) == "table" then modelN = #dm.data end
-                                                                end
-                                                        end
-                                                end)
-                                                local parts = {}
-                                                if verTxt ~= "" then parts[#parts + 1] = verTxt end
-                                                if modelN >= 0 then parts[#parts + 1] = modelN .. " โมเดลในเครื่อง" end
-                                                local statTxt = "เชื่อมต่อแล้ว ✓" .. (#parts > 0 and ("  ·  " .. table.concat(parts, "  ·  ")) or "")
-                                                S.localStatTxt = statTxt
-                                                if UIX.setLocalStat then UIX.setLocalStat(statTxt, C.OK) end
-                                                if UIX.creditLbl then
-                                                        UIX.creditLbl.Text = "🖥️  Local AI:  " .. (#parts > 0 and table.concat(parts, "  ·  ") or "พร้อมใช้งาน")
-                                                end
-                                        end)
-                                        task.spawn(function()
-                                                task.wait(0.3)
-                                                pcall(OR.fetchModels, true)
-                                        end)
-                                else
-                                        S.connected = false; S.key = ""
-                                        -- ★ เจอ 401/403 จากเซิร์ฟเวอร์ = เซิร์ฟเวอร์ขอ token (ไม่ใช่เซิร์ฟเวอร์ดับ)
-                                        --   → ข้อความบอกวิธีแก้เรื่อง token โดยเฉพาะ ไม่ใช่ "เปิดเซิร์ฟเวอร์ก่อน"
-                                        if perr == "AUTH" then
-                                                UIX.statusLbl.Text = "● Local AI ขอ token — กรอกช่อง 🔑 Token ก่อน"
-                                                UIX.statusLbl.TextColor3 = C.NO
-                                                pillDot.BackgroundColor3 = C.NO
-                                                updateHUD()
-                                                S.localStatTxt = nil
-                                                if UIX.setLocalStat then
-                                                        UIX.setLocalStat("🔒 เซิร์ฟเวอร์ขอ token (401) — " .. EP.base(), C.NO)
-                                                end
-                                                if not fromAuto then
-                                                        if EP.tok() then
-                                                                notify("🔒 Token ไม่ถูกต้อง", "เซิร์ฟเวอร์ตอบ 401 — token ที่กรอกอยู่ไม่ผ่าน\nวิธีแก้: คัดลอก URL ใหม่จากหน้าเว็บของเซิร์ฟเวอร์ (เช่น http://192.168.1.104:12434/#token=llmp_xxx) แล้ววางทับในช่อง Base URL — ระบบจะแยก token ใหม่ให้เอง", "err")
-                                                        else
-                                                                notify("🔒 ต้องมี Token", "เซิร์ฟเวอร์นี้ต้องยืนยันตัวด้วย token (ตอบ 401)\nวิธีแก้:\n① คัดลอก URL เต็มจากหน้าเว็บ เช่น http://192.168.1.104:12434/#token=llmp_xxx แล้ววางลงช่อง Base URL — ระบบแยก token ให้เอง\n② หรือพิมพ์ token ตรง ๆ ในช่อง 🔑 Token ในการ์ดนี้", "err")
-                                                        end
-                                                        SND.play("error")
-                                                end
-                                                return
-                                        end
-                                        UIX.statusLbl.Text = "● Local AI ต่อไม่ได้ — เปิดเซิร์ฟเวอร์ AI ในเครื่องก่อน"
-                                        UIX.statusLbl.TextColor3 = C.NO
-                                        pillDot.BackgroundColor3 = C.NO
-                                        updateHUD()
-                                        S.localStatTxt = nil
-                                        if UIX.setLocalStat then
-                                                UIX.setLocalStat("❌ ต่อไม่ได้ — " .. EP.base() .. " ไม่ตอบ", C.NO)
-                                        end
-                                        if not fromAuto then
-                                                notify("❌ Local AI", "ต่อเซิร์ฟเวอร์ AI ในเครื่องไม่ได้ — เช็คตามนี้:\n① เปิดเซิร์ฟเวอร์ไว้หรือยัง: Ollama (แอป/ollama serve) · Docker Model Runner (เปิด TCP พอร์ต 12434 ใน Docker Desktop) · LM Studio (เปิด Local Server)\n② ลากโมเดลมาไว้อย่างน้อย 1 ตัว (ollama pull llama3.2 / docker model pull ai/smollm2)\n③ เล่น Roblox คนละเครื่องกับเซิร์ฟเวอร์ → พิมพ์ IP เครื่องนั้นลงช่อง Base URL เช่น http://192.168.1.50:11434", "err")
-                                                SND.play("error")
-                                        end
-                                end
-                        end)
-                        return
-                end
-
                 -- ══ ☁️ CLOUD — ทดสอบทุกคีย์ตามลำดับ 1→2→3 (ระบบเดิม) ══
                 local actN = math.clamp(tonumber(S.activeKeys) or 1, 1, MAX_KEYS)
                 if not AUTH.on("multikey") then actN = 1 end   -- 🔒 premium gate: ใช้จริงแค่คีย์เดียว
@@ -7888,16 +6912,40 @@ do
                         if type(S.keys[i]) == "string" and #S.keys[i] >= 10 then filled = filled + 1 end
                 end
                 if filled == 0 then
-                        S.connected = false; S.key = ""
-                        UIX.statusLbl.Text = "● ยังไม่ใส่คีย์ (ช่อง 1-" .. actN .. ")"
-                        UIX.statusLbl.TextColor3 = C.NO
-                        pillDot.BackgroundColor3 = C.NO
-                        updateHUD()
-                        if not fromAuto then
-                                local prov = EP.provider()
-                                notify("🔑 API Keys", "ยังไม่ได้ใส่คีย์ — สร้างได้ที่ " .. (prov and prov.keyurl or "หน้าเว็บของผู้ให้บริการ"), "err")
-                                SND.play("error")
-                        end
+                        -- ⚡ ไม่มีคีย์เลย = ลอง "โหมดฟรี" ของ Kilo ก่อน (kilo-auto/free ไม่มีค่าใช้จ่าย)
+                        --   ต่อได้ = ใช้ได้เลยไม่ต้องคีย์ · ต่อไม่ได้ = แจ้งเรื่องคีย์/เน็ตตามเดิม
+                        UIX.statusLbl.Text = "● กำลังต่อแบบไม่ใช้คีย์ (โหมดฟรี)..."
+                        UIX.statusLbl.TextColor3 = C.WN
+                        task.spawn(function()
+                                local okF, _, codeF = fastTest("")
+                                if okF then
+                                        S.connected = true
+                                        S.key = ""; S.curKey = 1
+                                        S.keyOk[1] = true; S.keyErr[1] = nil; S.keyDry[1] = nil
+                                        UIX.statusLbl.Text = "● Connected ✓ (⚡ Kilo AI · โหมดฟรี ไม่ใช้คีย์)"
+                                        UIX.statusLbl.TextColor3 = C.OK
+                                        pillDot.BackgroundColor3 = C.OK
+                                        updateHUD()
+                                        if not fromAuto then
+                                                notify("🔗 Connected", "⚡ Kilo AI โหมดฟรีพร้อมใช้ — ไม่ต้องใส่คีย์\nอยากใช้โมเดลแพงขึ้น: วางคีย์จาก app.kilo.ai แล้วกด Connect ใหม่", "ok")
+                                        end
+                                        makeRing()
+                                        task.spawn(function()
+                                                task.wait(0.3)
+                                                pcall(OR.fetchModels, true)
+                                        end)
+                                else
+                                        S.connected = false; S.key = ""
+                                        UIX.statusLbl.Text = "● ยังไม่ใส่คีย์ (ช่อง 1-" .. actN .. ")"
+                                        UIX.statusLbl.TextColor3 = C.NO
+                                        pillDot.BackgroundColor3 = C.NO
+                                        updateHUD()
+                                        if not fromAuto then
+                                                notify("🔑 API Keys", "ยังไม่ได้ใส่คีย์และต่อโหมดฟรีไม่ได้ (" .. tostring(codeF) .. ")\nวางคีย์ Kilo จาก app.kilo.ai ลงช่องคีย์แล้วกด Connect ใหม่", "err")
+                                                SND.play("error")
+                                        end
+                                end
+                        end)
                         return
                 end
 
@@ -7905,24 +6953,6 @@ do
                 UIX.statusLbl.TextColor3 = C.WN
 
                 task.spawn(function()
-                        -- ★ ✏️ CUSTOM URL SELF-HEAL: โหมด Custom → หา path ที่ใช้ได้จริงของเซิร์ฟเวอร์
-                        --   ก่อน (เหมือน localProbe ฝั่ง local) — แก้ "ตั้ง Base URL เองได้แค่ของ Ollama":
-                        --   พิมพ์แค่ http://host:port หรือ path ผิด ก็ต่อได้ ระบบไล่ลอง /v1 /openai/v1 /api
-                        --   ให้เองแล้วจำ base ที่ต่อได้ (ค่าย preset รู้ path อยู่แล้ว = ข้าม ไม่เปลือง request)
-                        if S.activeProv == "custom" then
-                                local firstKey = nil
-                                for i = 1, actN do
-                                        if type(S.keys[i]) == "string" and #S.keys[i] >= 10 then firstKey = S.keys[i] break end
-                                end
-                                local pb = cloudProbe(firstKey)
-                                if pb and pb ~= EP.base() then
-                                        S.baseURL = pb
-                                        if #pb > 3 and pb ~= EP.DEFAULT then S.providerURLs.custom = pb end
-                                        pcall(saveSettings)
-                                        if UIX.refreshProviderUI then UIX.refreshProviderUI() end
-                                        notify("🌐 Base URL", "ปรับ URL ให้อัตโนมัติ → " .. pb .. "\n(เจอ path ที่ใช้ได้จริงของเซิร์ฟเวอร์นี้ — จำไว้ให้เรียบร้อย)", "ok")
-                                end
-                        end
                         local okCount, limCount, srvCount, firstOk = 0, 0, 0, nil
                         local credits = {}
 
@@ -7970,25 +7000,11 @@ do
                                         .. (srvCount > 0 and " · ⚠" .. srvCount .. " ยังไม่ได้ตรวจ (เซิร์ฟเวอร์สะดุด)" or "")
                                 UIX.statusLbl.TextColor3 = C.OK
                                 pillDot.BackgroundColor3 = C.OK
-                                -- ข้อมูลเซิร์ฟเวอร์: เวอร์ชั่น Ollama (เฉพาะโหมด native) + สรุปคีย์ตามผู้ให้บริการ
+                                -- ข้อมูล gateway: สรุปคีย์ + โหมดฟรี
                                 task.spawn(function()
-                                        local verTxt = ""
-                                        if not EP.oai() then
-                                                pcall(function()
-                                                        local okv, resv = pcall(function()
-                                                                return Http({ Url = EP.ver(), Method = "GET", Headers = {} })
-                                                        end)
-                                                        local rv = normRes(resv)
-                                                        if okv and rv and rv.status == 200 then
-                                                                local dv = HttpService:JSONDecode(rv.body)
-                                                                if dv and type(dv.version) == "string" then verTxt = "Ollama " .. dv.version end
-                                                        end
-                                                end)
-                                        end
                                         if UIX.creditLbl then
                                                 local prov = EP.provider()
-                                                UIX.creditLbl.Text = (prov and (prov.icon .. "  " .. prov.name) or "🌐  API") .. ":  "
-                                                        .. (verTxt ~= "" and (verTxt .. "  ·  ") or "")
+                                                UIX.creditLbl.Text = (prov and (prov.icon .. "  " .. prov.name) or "⚡  Kilo AI") .. ":  "
                                                         .. (#credits > 0 and table.concat(credits, "  ·  ") or ("Keys OK: " .. okCount))
                                         end
                                 end)
@@ -8461,7 +7477,7 @@ do
         local tutStep = 1
         local tutTotal = 0
         local tutPulse = false
-        local TUT_FILE = "OllamaAI_TutDone.txt"
+        local TUT_FILE = "KiloAI_TutDone.txt"
         local tutDone = false
         pcall(function() if isfile and isfile(TUT_FILE) then tutDone = true end end)
 
@@ -8624,7 +7640,7 @@ do
         -- ═══ 13 ขั้น ═══
         local steps = {
                 { tab = "api", title = "🔑  API Keys (Local AI)",
-                        desc = "เลือกที่แถบ PROVIDER: 🖥️ Local AI (เซิร์ฟเวอร์ในเครื่อง — Ollama · Docker Model Runner (พอร์ต 12434) · LM Studio — ไม่ต้องใช้คีย์ แนะนำ) / 🦙 Ollama Cloud / 🔀 OpenRouter / ✏️ Custom (URL ของคุณเอง — พิมพ์ Base URL เซิร์ฟเวอร์ค่ายไหนก็ได้) — โหมด Local AI จะปิดระบบคีย์ให้เอง (ไม่มีช่องคีย์) สลับเป็นค่ายคลาวด์เมื่อไหร่ช่องคีย์ 10 ช่องจะกลับมา",
+                        desc = "ค่ายที่ใช้ตอนนี้คือ ⚡ Kilo AI เป็น gateway เดียว (Base URL ใส่ให้แล้ว) — ไม่ใส่คีย์เลยกด Connect ดาวน์โหลดโมเดลรายการใหม่แล้วคุยได้เลยแบบไม่เสียเงิน (โหมดฟรี kilo-auto/free) · อยากใช้โมเดลที่เก่งกว่านี้: ไป app.kilo.ai → Profile → ก๊อปคีย์ → มาวางในช่องคีย์ #1 แล้วกด Connect ใหม่ (คีย์เสียหลายดอกก็สลับให้เองตามลำดับ 1→2→3)",
                         getEl = function() return UIX.keyBox end, side = "bottom" },
                 { tab = "api", title = "🎚️  Active Keys Slider",
                         desc = "เลื่อนเลือกจำนวนคีย์ที่เปิดใช้ 1-10 คีย์ — โชว์เฉพาะค่ายคลาวด์ (Local AI ไม่ใช้คีย์จึงซ่อนไว้)",
@@ -8633,7 +7649,7 @@ do
                         desc = "กด Connect — โหมด Local AI ต่อเข้าเซิร์ฟเวอร์ในเครื่องได้เลยโดยไม่ต้องใช้คีย์ (ใส่แค่ http://host:port ในช่อง Base URL — ระบบลองทุกแบบให้เอง · เซิร์ฟเวอร์ที่ URL มี #token=... วางทั้งเส้นได้เลย ระบบแยก token ไปกรอกช่อง 🔑 Token ให้เอง) · ค่ายคลาวด์จะทดสอบคีย์ทีละช่อง จุดสถานะเขียว = พร้อมใช้งาน",
                         getEl = function() return UIX.connBtn end, side = "bottom" },
                 { tab = "api", title = "📊  Key & Token Counter",
-                        desc = "กดที่ pill นี้เพื่อกลับมาหน้า API — โหมด Local AI ขึ้น 🖥️ Local ค่ายคลาวด์ขึ้น 🔑 N/M พร้อมโทเคนสะสม อัปเดตสด ๆ ตลอด",
+                        desc = "กดที่ pill นี้เพื่อกลับมาหน้า API — ใช้คีย์ขึ้น 🔑 N/M · โหมดฟรีขึ้น ⚡ Free พร้อมโทเคนสะสม อัปเดตสด ๆ ตลอด",
                         getEl = function() return statusPill end, side = "bottom" },
                 { tab = "chat", title = "🎞️  Cover Flow Carousel",
                         desc = "ปัดนิ้วซ้าย-ขวาบนแถบการ์ด หรือแตะการ์ดใดก็ได้ เพื่อเปลี่ยนหน้าแบบ 3D · ปัดได้ทั้งบนแถบการ์ดและแถบหัวเรื่อง",
@@ -8919,7 +7935,7 @@ end
 
 -- ═══════════════════════════════════════════════════════════════
 -- ⊢ PROFILE PAGE (หน้าแรกของ carousel — การ์ดโปรไฟล์ตัวเองแบบเต็ม)
---   ข้อมูลจริงจาก Research Kit + tier จาก DB + สถานะ Ollama สด
+--   ข้อมูลจริงจาก Research Kit + tier จาก DB + สถานะ Kilo สด
 -- ═══════════════════════════════════════════════════════════════
 local pg = makePage("profile")
 pg.Name = "Page_profile"
@@ -9485,7 +8501,7 @@ local function showSetupGuide()
                 "    · Who has access: Anyone  ← สำคัญมาก! ตั้งอย่างอื่นจะเชื่อมไม่ได้\n\n" ..
                 "4) คัดลอก Web app URL (ลงท้ายด้วย /exec)\n\n" ..
                 "5) เปิดไฟล์สคริปต์นี้ → หาบรรทัด DB_URL = \"\" → วาง URL ของคุณใน \"..\"\n" ..
-                "    (หรือสร้างไฟล์ OllamaAI_DBUrl.txt ใส่ URL ก็ได้)\n\n" ..
+                "    (หรือสร้างไฟล์ KiloAI_DBUrl.txt ใส่ URL ก็ได้)\n\n" ..
                 "6) รันสคริปต์ใหม่ → กด ↻ ลองใหม่ — ขึ้นว่าเชื่อมต่อได้ = ใช้งานได้\n\n" ..
                 "หลังจากนี้:\n" ..
                 "· ผู้เล่นที่สมัครครั้งแรก = แพลนธรรมดา (Normal) ทุกคน\n" ..
@@ -9530,11 +8546,7 @@ local function fillOR()
                 for i = 1, actN do
                         if S.keyOk[i] then okN = okN + 1 end
                 end
-                if S.connected and EP.isLocal() then
-                        orDot2.BackgroundColor3 = C.OK
-                        orLine3.Text = "Connected ✓  (Local AI · ไม่ใช้คีย์)"
-                        orLine3.TextColor3 = C.OK
-                elseif S.connected and okN > 0 then
+                if S.connected and okN > 0 then
                         orDot2.BackgroundColor3 = C.OK
                         orLine3.Text = "Connected ✓  (" .. okN .. "/" .. actN .. " keys live)"
                         orLine3.TextColor3 = C.OK
@@ -9548,9 +8560,8 @@ local function fillOR()
                         orLine3.TextColor3 = C.NO
                 end
                 local tok = tonumber(S.totalTokensUsed) or 0
-                orLine4.Text = EP.isLocal()
-                        and ("⚡ Tokens: " .. string.format("%.1fK", tok / 1000) .. "  ·  🖥️ Local AI (ไม่ใช้คีย์)")
-                        or ("⚡ Tokens: " .. string.format("%.1fK", tok / 1000) .. "  ·  🔑 Keys: " .. actN)
+                orLine4.Text = "⚡ Tokens: " .. string.format("%.1fK", tok / 1000)
+                        .. "  ·  " .. (okN > 0 and ("🔑 Keys: " .. actN) or "⚡ Free mode")
                 orModel2.Text = "🤖 " .. tostring(S.currentModel)
         end)
 end
@@ -9603,7 +8614,7 @@ local function fillTierUI()
                         accLine1.Text = "บัญชีท้องถิ่น — @" .. tostring(AUTH.user or LG_USER)
                         accLine2.Text = "โหมดเจ้าของ: ยังไม่เชื่อมฐานข้อมูล (DB_URL ว่าง)"
                         logoutBtn.Visible = (AUTH.ok == true and AUTH.user ~= nil)
-                        accNote.Text = "ตั้งค่า: วาง Apps Script URL ที่ DB_URL ในสคริปต์ (หรือไฟล์ OllamaAI_DBUrl.txt) → ระบบ login + premium จริงจะเปิดใช้ทันที"
+                        accNote.Text = "ตั้งค่า: วาง Apps Script URL ที่ DB_URL ในสคริปต์ (หรือไฟล์ KiloAI_DBUrl.txt) → ระบบ login + premium จริงจะเปิดใช้ทันที"
                 else
                         accLine1.Text = "@" .. tostring(AUTH.user or LG_USER) .. "  ·  " .. (prem and "★ Premium" or "Normal")
                         accLine2.Text = AUTH.offline and "ออฟไลน์ — ใช้สถานะล่าสุดชั่วคราว"
@@ -9752,25 +8763,32 @@ do
                 return k:match("^%s*(.-)%s*$") or ""
         end
 
-        -- Ollama API key ไม่มี prefix ตายตัว (เป็น token ยาว) → รับ token ทั่วไป 20-200 ตัวอักษร
+        -- ⚡ คีย์ Kilo เป็น JWT (xxx.yyy.zzz) ยาวได้ถึง ~800 ตัวอักษร → รับ token ทั่วไป 20-800
         local function forceFixKey(raw)
                 if type(raw) ~= "string" or #raw < 5 then return nil end
                 local k = cleanKey(raw)
-                if #k >= 20 and #k <= 200 and k:match("^[%w_.%-]+$") then return k end
+                if #k >= 20 and #k <= 800 and k:match("^[%w_.%-]+$") then return k end
                 k = raw:match("[Bb]earer%s+([%w_.%-]+)")
-                if k and #k >= 20 and #k <= 200 then return k end
-                k = raw:match("([%w_%-]{30,})")   -- ดึง token ยาวที่ฝังอยู่ในข้อความ
-                if k and #k <= 200 then return k end
+                if k and #k >= 20 and #k <= 800 then return k end
+                k = raw:match("([%w_%-%.]{30,})")   -- ดึง token ยาวที่ฝังอยู่ในข้อความ
+                if k and #k <= 800 then return k end
                 return nil
         end
 
         local function detailedTest(key)
                 if not Http then return false, "NOHTTP" end
                 if type(key) ~= "string" or #key < 10 then return false, "SHORT" end
+                -- ⚡ ตรวจคีย์ด้วยแชทจิ๋ว (kilo-auto/free + 1 token = ฟรี) — เหมือน fastTest
                 local ok, res = pcall(function()
                         return Http({
-                                Url = EP.tags(), Method = "GET",
-                                Headers = { ["Authorization"] = "Bearer " .. key },
+                                Url = EP.chat(), Method = "POST",
+                                Headers = { ["Authorization"] = "Bearer " .. key,
+                                        ["Content-Type"] = "application/json" },
+                                Body = HttpService:JSONEncode({
+                                        model = "kilo-auto/free",
+                                        messages = { { role = "user", content = "hi" } },
+                                        stream = false, max_tokens = 1,
+                                }),
                         })
                 end)
                 if not ok then return false, "NET" end
@@ -9903,7 +8921,7 @@ do
                 -- เปิดหน้าสร้างคีย์ของค่ายที่ใช้อยู่ (ตาม Base URL ปัจจุบัน)
                 local prov = EP.provider()
                 local ku = prov and prov.keyurl
-                local url = ku and ("https://" .. ku) or "https://ollama.com/settings/keys"
+                local url = ku and ("https://" .. ku) or "https://app.kilo.ai"
                 local opened = false
                 pcall(function()
                         if GuiService and GuiService.OpenBrowser then
@@ -9987,14 +9005,6 @@ do
                         task.delay(3, akHide)
                         return
                 end
-                -- 🖥️ Local AI (Ollama ในเครื่อง/วงแลน) — ไม่ต้องสร้างคีย์ ต่อเข้าเครื่องได้เลย
-                if EP.isLocal() then
-                        akShow("🖥️ Local AI ไม่ต้องใช้ API key\nกด Connect All ได้เลย", C.OK)
-                        SND.play("success")
-                        task.delay(4, akHide)
-                        pcall(function() doConnect(true) end)
-                        return
-                end
                 if not Http then
                         akShow("❌ Executor ไม่รองรับ HTTP", C.NO)
                         return
@@ -10050,7 +9060,7 @@ do
                                 if clip and type(clip) == "string" and #clip > 0 and clip ~= lastClip then
                                         lastClip = clip
                                         -- API key = token ทั่วไปของแต่ละค่าย (ไม่มี prefix ตายตัว)
-                                        local looksLikeKey = #clip >= 20 and #clip <= 200 and clip:match("^[%w_.%-]+$")
+                                        local looksLikeKey = #clip >= 20 and #clip <= 800 and clip:match("^[%w_.%-]+$")
                                         if looksLikeKey then
                                                 akSetProgress(0.85)
                                                 akShow("Key found! Testing connection...", C.WN, true)
@@ -10153,11 +9163,7 @@ do
                 for i = 1, MAX_KEYS do
                         if type(S.keys[i]) == "string" and #S.keys[i] >= 10 then hadSavedKey = true; break end
                 end
-                -- 🖥️ Local AI เป็นค่าเริ่มต้น — ไม่ต้องมีคีย์ ต่อเข้า Ollama ในเครื่องเลย
-                if EP.isLocal() then
-                        pcall(function() doConnect(true) end)
-                        return
-                end
+                -- ⚡ Kilo: มีคีย์เก่า → ต่อเลย · ไม่มี → ต่อโหมดฟรีเงียบ ๆ (ไม่ต้องคีย์)
                 if hadSavedKey then
                         pcall(function() doConnect(true) end)
                         task.wait(4)
@@ -10167,7 +9173,7 @@ do
                 else
                         task.wait(2.5)
                         if not S.connected then
-                                UIX.startAutoKey()
+                                pcall(function() doConnect(true) end)
                         end
                 end
         end)
@@ -10200,15 +9206,9 @@ if HRP then makeRing() end
 if UIX.currentModelLbl then UIX.currentModelLbl.Text = "Current: " .. S.currentModel end
 updateHUD()
 
--- มีคีย์เก่าบันทึกไว้ / หรือโหมด Local AI → Connect อัตโนมัติ
+-- ⚡ Kilo: Connect อัตโนมัติตอนบูทเสมอ (มีคีย์ = ใช้คีย์ · ไม่มี = โหมดฟรี)
 do
-        local savedCount = 0
-        for i = 1, math.clamp(S.activeKeys or 1, 1, MAX_KEYS) do
-                if type(S.keys[i]) == "string" and #S.keys[i] >= 10 then savedCount = savedCount + 1 end
-        end
-        if savedCount > 0 or EP.isLocal() then
-                task.delay(0.6, function() doConnect(true) end)
-        end
+        task.delay(0.6, function() doConnect(true) end)
 end
 
 -- ═══════════════════════════════════════════════════════════════
@@ -10259,33 +9259,6 @@ task.spawn(function()
 
                 if t % 60 == 0 then
                         pcall(function()
-                                -- 🖥️ Local AI auto-heal: ยังไม่ต่อ (เช่นตอนบูต Ollama ยังไม่ทันเปิด)
-                                --   → ลองต่อให้ใหม่เงียบ ๆ ทุก 60 วิ พอเปิด Ollama เมื่อไหร่ก็กลับมาใช้ได้เอง
-                                if EP.isLocal() and not S.connected then
-                                        task.spawn(function()
-                                                local okH, usedBase = localProbe()
-                                                if okH then
-                                                        if type(usedBase) == "string" and usedBase ~= EP.base() then
-                                                                S.baseURL = usedBase
-                                                                pcall(saveSettings)
-                                                                if UIX.refreshProviderUI then UIX.refreshProviderUI() end
-                                                        end
-                                                        S.connected = true; S._lbOK = true; S._lbOKT = tick()
-                                                        S.key = ""; S.curKey = 1
-                                                        S.keyOk[1] = true; S.keyErr[1] = nil; S.keyDry[1] = nil
-                                                        if UIX.statusLbl then
-                                                                UIX.statusLbl.Text = "● Connected ✓ (Local AI · ไม่ใช้คีย์)"
-                                                                UIX.statusLbl.TextColor3 = C.OK
-                                                        end
-                                                        if pillDot then pillDot.BackgroundColor3 = C.OK end
-                                                        if UIX.setLocalStat then
-                                                                UIX.setLocalStat("🔄 เชื่อมต่อใหม่อัตโนมัติแล้ว — Ollama กลับมาตอบ", C.OK)
-                                                        end
-                                                        pcall(updateHUD)
-                                                end
-                                        end)
-                                        return
-                                end
                                 -- real-time key status: ตรวจคีย์ทุกดอกที่เปิดใช้ใหม่ทุก 60s
                                 -- (อัปเดตจุด/pill/status label ทันทีตามผลจริง)
                                 if UIX.refreshKeyStatus then
@@ -10373,7 +9346,7 @@ pcall(function()
         end)
 end)
 
-print("[Sebas AI] ✅ v7.0 LUXE Redesign loaded — " .. VERSION_TAG)
+print("[Sebas AI] ✅ v7.0 KILO AI GATEWAY loaded — " .. VERSION_TAG)
 print("  · Themes: 8 (midnight default) · Sounds: 15 categories (central SND)")
 print("  · Drag: bottom bar / top bar · Resize: bottom-left corner")
 print("  · Minimize: — button or RShift · Carousel: swipe / tap card")
